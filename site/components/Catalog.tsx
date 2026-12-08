@@ -163,7 +163,7 @@ export function Catalog({ groups }: { groups: CatalogGroup[] }) {
             }}
             className={`${btnClass} origin-center scale-75`}
           >
-            {t('loadMore', { count: total - INITIAL })}
+            {t('loadMore', { count: total })}
             <ArrowDown aria-hidden size={14} strokeWidth={2} className="shrink-0" />
           </button>
         </div>
