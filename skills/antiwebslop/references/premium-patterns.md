@@ -70,8 +70,8 @@ built without the image.
 
 R1–R13 are hero sections Eduardo sent as screenshots on 2026-10-30; the images live off-repo in
 `/workspace/premium-refs/<id>/`. Rejected rows keep "—" for the move and list what the page
-commits. R1–R13 are not candidates yet; mining comes next. R14–R18 were logged from the
-2026-12 expert-review thread. They stay `saved` until someone reads them and mines a move.
+commits. R1–R13 are not candidates yet; mining comes next. The later inbox rows from the
+2026-12 expert-review thread stay `saved` until someone reads them and mines a move.
 Pattern-map gaps these rows speak to are listed under "References on file" in [pattern-map.md](pattern-map.md).
 
 ### Reference template
