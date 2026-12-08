@@ -114,7 +114,7 @@ function BadIllustration({ variant }: { variant: 0 | 1 | 2 }) {
   );
 }
 
-function Mark({ tag, delay = 0, className = '', children }: { tag: string; delay?: number; className?: string; children: ReactNode }) {
+function Mark({ tag, delay = 0, className = '', children }: { tag?: string; delay?: number; className?: string; children: ReactNode }) {
   // Don't force `relative` when the caller already positions the mark (absolute/fixed/sticky);
   // Tailwind's `.relative` can win over `.absolute` in the stylesheet and shove siblings down.
   const positioned = /\b(absolute|fixed|sticky)\b/.test(className);
@@ -122,7 +122,7 @@ function Mark({ tag, delay = 0, className = '', children }: { tag: string; delay
     <div className={`slop-mark ${positioned ? '' : 'relative'} ${className}`} data-slop-delay={delay}>
       {children}
       <span className="slop-box" />
-      <span className="slop-tag">{tag}</span>
+      {tag ? <span className="slop-tag">{tag}</span> : null}
     </div>
   );
 }
@@ -217,11 +217,11 @@ function PlaceholdersMock() {
     { v: 0 as const, delay: 3, className: 'w-[95%] -rotate-[5deg]' },
   ];
   const shot = (s: { v: 0 | 1 | 2; delay: number; className: string }, key: string) => (
-    <div key={key} className={`mx-auto ${s.className}`}>
+    <Mark key={key} delay={s.delay} className={`mx-auto ${s.className}`}>
       <div className="aspect-[5/4] w-full">
         <BadIllustration variant={s.v} />
       </div>
-    </div>
+    </Mark>
   );
   return (
     <div className="absolute inset-0" style={{ backgroundColor: DEMO_BG }}>
