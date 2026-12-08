@@ -54,4 +54,4 @@ Write findings the way you’d say them out loud: blunt, specific, no “perhaps
 ```
 
 Severity: `critical` (broken or unusable) · `high` (slop or hierarchy failure) · `medium` · `nit`.
-Fix critical and high, re-capture, and include the after-screenshots.
+Put the recommended fix in the report. Do not edit the page, and do not re-capture an after you did not make.

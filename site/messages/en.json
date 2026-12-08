@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "anti webslop skill | stop making ugly websites",
-    "description": "Stops web UI from looking AI-generated. Catches the slop tells, fixes the craft, and keeps pages looking designed by a person. For Cursor, Codex, Claude Code, and Grok.",
+    "description": "An audit skill for web UI. It finds slop and generic design from an anti-pattern catalog, explains why, and delivers a report. It does not fix or generate the site. For Cursor, Codex, Claude Code, and Grok.",
     "ogAlt": "antiwebslop wordmark on a dark field"
   },
   "common": {
@@ -25,7 +25,7 @@
   },
   "hero": {
     "title": "Stop shipping the page everyone has already seen",
-    "line": "A very honest skill that stops your agent from shipping that generic UI junk nobody can stand seeing anymore.",
+    "line": "An audit skill, very honest. It names the generic UI junk nobody can stand, says why, and hands you a report. It does not rebuild the page.",
     "installLabel": "Install command",
     "seeUseCases": "See use cases"
   },
@@ -51,7 +51,7 @@
     "copiedPrompt": "Prompt copied.",
     "copyFailed": "Copy failed.",
     "openImage": "Open the image",
-    "prompt": "Use the attached screenshot of {name} ({host}) as a layout reference. What it shows: {use}. Take its spacing scale, type hierarchy (sizes, weights, line lengths) and grid. Do not copy its text, images, logo, colors or brand. Map what you take onto this project's DESIGN.md tokens, and say which parts you used.",
+    "prompt": "Audit this page against the attached screenshot of {name} ({host}). What the reference shows: {use}. Point out the slop on this page and where it misses that reference. Do not rebuild the page, and do not copy its text, images, logo, colors, or brand.",
     "use": {
       "augen": "One image, lots of white space",
       "displace": "Headline over a full-bleed photo",
@@ -99,9 +99,9 @@
     "iconsTitle": "Slop cards nobody can stand anymore",
     "iconsBody": "Lightning, rocket, sparkle icons on every damn card, and those side strips nobody can stand anymore. Someone had to say it. Oh, and those 10 identical CTAs on the same screen? Your user is exhausted just looking at it.",
     "loopsTitle": "Motion that never shuts up",
-    "loopsBody": "A button that never gets tired of bouncing. A status dot blinking for no reason. Congrats, you’re the world’s best motion designer. Except you’re not. Let’s clean up this mess by doing the basics well.",
+    "loopsBody": "A button that never gets tired of bouncing. A status dot blinking for no reason. Congrats, you’re the world’s best motion designer. Except you’re not. The audit names the mess. It does not tidy it.",
     "placeholdersTitle": "Ugly SVGs you somehow think look good",
-    "placeholdersBody": "Enough of those hideous flat SVG illustrations on your site. That isn’t illustration, it’s an abomination. Grab some references and prompt your generative AI for real images, not this SVG trash."
+    "placeholdersBody": "Enough of those hideous flat SVG illustrations on your site. That isn’t illustration, it’s an abomination. The audit flags them. It does not draw replacements."
   },
   "install": {
     "title": "Pick your agent, install it in one line",
@@ -109,15 +109,15 @@
     "rowLabel": "{agent} install command"
   },
   "commands": {
-    "title": "Let's fix this dumpster fire of a site",
+    "title": "Audit this dumpster fire of a site",
     "exReview": "/antiwebslop review this page and tell me everything that’s slop.",
-    "exBuild": "/antiwebslop build a new hero section for me, no slop.",
-    "exGeneric": "/antiwebslop this looks like every generic SaaS landing out there. Make it look like real design.",
-    "exRestyle": "/antiwebslop restyle this hero for me.",
+    "exBuild": "/antiwebslop audit this site.",
+    "exGeneric": "/antiwebslop this looks like every generic SaaS landing out there. Point out the slop.",
+    "exRestyle": "/antiwebslop analyze this hero and point out the slop.",
     "exPlaywright": "/antiwebslop open this page and run visual QA at 1920×1080, 1440, 768, and 390 with Playwright, then tell me what broke.",
     "exGuidelines": "/antiwebslop audit my UI against Vercel’s web-interface-guidelines. Report findings as file:line.",
-    "exImageToCode": "/antiwebslop use image-to-code to help me make something close to this reference image I sent you.",
-    "exReference": "/antiwebslop I pasted a reference. Use it to guide the design of this page."
+    "exImageToCode": "/antiwebslop I sent a reference image. Audit this page against it and point out the slop.",
+    "exReference": "/antiwebslop I pasted a reference. Audit this page against it and point out the slop."
   },
   "eval": {
     "title": "How the skill is measured",

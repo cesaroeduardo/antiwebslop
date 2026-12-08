@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "anti webslop skill | stop making ugly websites",
-    "description": "Empêche l’UI web d’avoir l’air générée par l’IA. Repère les signes de slop, corrige le craft et garde des pages qui semblent faites par une personne. Pour Cursor, Codex, Claude Code et Grok.",
+    "description": "Une skill d’audit d’UI web. Elle identifie le slop et le design générique à partir d’un catalogue d’anti-patterns, explique pourquoi, et livre un rapport. Elle ne corrige pas et ne génère pas le site. Pour Cursor, Codex, Claude Code et Grok.",
     "ogAlt": "wordmark antiwebslop sur fond sombre"
   },
   "common": {
@@ -25,7 +25,7 @@
   },
   "hero": {
     "title": "Arrêtez de publier la page que tout le monde a déjà vue",
-    "line": "Une skill, très franche, qui empêche ton agent de pondre ces navets d’UI générique dont plus personne ne veut voir.",
+    "line": "Une skill d’audit, très franche. Elle nomme les navets d’UI générique, dit pourquoi, et rend un rapport. Elle ne corrige pas et ne génère pas le site.",
     "installLabel": "Commande d’installation",
     "seeUseCases": "Voir les use cases"
   },
@@ -51,7 +51,7 @@
     "copiedPrompt": "Prompt copié.",
     "copyFailed": "La copie a échoué.",
     "openImage": "Ouvrir l’image",
-    "prompt": "Utilise la capture jointe de {name} ({host}) comme référence de mise en page. Ce qu’elle montre : {use}. Reprends son échelle d’espacements, sa hiérarchie typographique (tailles, graisses, longueurs de ligne) et sa grille. Ne copie ni ses textes, ni ses images, ni son logo, ni ses couleurs, ni sa marque. Transpose ce que tu reprends dans les tokens du DESIGN.md de ce projet et dis quelles parties tu as utilisées.",
+    "prompt": "Audite cette page contre la capture jointe de {name} ({host}). Ce que montre la référence : {use}. Pointe le slop sur cette page et là où elle rate la référence. Ne reconstruis pas la page, et ne copie ni ses textes, ni ses images, ni son logo, ni ses couleurs, ni sa marque.",
     "use": {
       "augen": "Une image, beaucoup de blanc",
       "displace": "Titre sur photo pleine page",
@@ -99,9 +99,9 @@
     "iconsTitle": "Cards slop dont plus personne ne veut",
     "iconsBody": "Icône éclair, fusée, petite étincelle sur chaque card qui traîne, et ces side strips sur les cards personne n’en peut plus. Fallait te le dire. Ah, et ces 10 CTA identiques sur le même écran ? Ton utilisateur est déjà fatigué juste en les voyant.",
     "loopsTitle": "Du motion qui ne ferme jamais sa gueule",
-    "loopsBody": "Bouton qui ne se lasse jamais de sauter. Point de status qui clignote pour rien. Bravo, tu es le meilleur motion designer du monde. Sauf que non. On range ce bordel en faisant bien le minimum vital.",
+    "loopsBody": "Bouton qui ne se lasse jamais de sauter. Point de status qui clignote pour rien. Bravo, tu es le meilleur motion designer du monde. Sauf que non. L’audit nomme le bordel. Il ne le range pas.",
     "placeholdersTitle": "Des SVG moches que tu trouves beaux",
-    "placeholdersBody": "Stop aux illustrations svg flat horribles sur ton site. Ce n’est pas de l’illustration, c’est une abomination. On sort des références et on prompt ton IA générative pour de vraies images, pas ces déchets en forme de svg."
+    "placeholdersBody": "Stop aux illustrations svg flat horribles sur ton site. Ce n’est pas de l’illustration, c’est une abomination. L’audit les signale. Il ne génère pas d’image à la place."
   },
   "install": {
     "title": "Choisissez votre agent, installez-la en une ligne",
@@ -109,15 +109,15 @@
     "rowLabel": "Commande d’installation pour {agent}"
   },
   "commands": {
-    "title": "On va arranger cette bombe de site",
+    "title": "Audite cette bombe de site",
     "exReview": "/antiwebslop passe cette page en revue et dis-moi tout ce qu’il y a de slop.",
-    "exBuild": "/antiwebslop monte une nouvelle section hero pour moi, sans slop.",
-    "exGeneric": "/antiwebslop ça ressemble à toutes les landings SaaS génériques qu’on voit partout. Fais un vrai design.",
-    "exRestyle": "/antiwebslop restyle ce hero pour moi.",
+    "exBuild": "/antiwebslop audite ce site.",
+    "exGeneric": "/antiwebslop ça ressemble à toutes les landings SaaS génériques qu’on voit partout. Pointe le slop.",
+    "exRestyle": "/antiwebslop analyse ce hero et pointe le slop.",
     "exPlaywright": "/antiwebslop ouvre cette page et lance la QA visuelle en 1920×1080, 1440, 768 et 390 avec Playwright, puis dis-moi ce qui casse.",
     "exGuidelines": "/antiwebslop audite mon UI selon les web-interface-guidelines de Vercel. Rapporte les findings en file:line.",
-    "exImageToCode": "/antiwebslop utilise image-to-code pour m’aider à faire quelque chose de proche de cette image de référence que je t’ai envoyée.",
-    "exReference": "/antiwebslop j’ai collé une référence. Utilise-la pour orienter le design de cette page."
+    "exImageToCode": "/antiwebslop je t’ai envoyé une image de référence. Audite cette page contre elle et pointe le slop.",
+    "exReference": "/antiwebslop j’ai collé une référence. Audite cette page contre elle et pointe le slop."
   },
   "eval": {
     "title": "Comment la skill est mesurée",

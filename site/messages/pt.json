@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "anti webslop skill | stop making ugly websites",
-    "description": "Impede que a interface web pareça gerada por IA. Detecta os sinais de slop, corrige o craft e mantém páginas com cara de feitas por uma pessoa. Para Cursor, Codex, Claude Code e Grok.",
+    "description": "Uma skill de auditoria de UI web. Identifica slop e design genérico a partir de um catálogo de anti-patterns, explica o porquê e entrega um relatório. Não corrige nem gera o site. Para Cursor, Codex, Claude Code e Grok.",
     "ogAlt": "wordmark antiwebslop em fundo escuro"
   },
   "common": {
@@ -25,7 +25,7 @@
   },
   "hero": {
     "title": "Pare de publicar a página que todo mundo já viu",
-    "line": "Uma skill, muito sincera, que impede seu agente de fazer aqueles lixos de UI genérica que ninguém aguenta mais ver.",
+    "line": "Uma skill de auditoria, muito sincera. Aponta o lixo de UI genérica, explica o porquê e entrega um relatório. Não corrige nem gera o site.",
     "installLabel": "Comando de instalação",
     "seeUseCases": "Ver use cases"
   },
@@ -51,7 +51,7 @@
     "copiedPrompt": "Prompt copiado.",
     "copyFailed": "Não deu para copiar.",
     "openImage": "Abrir a imagem",
-    "prompt": "Use a captura anexada de {name} ({host}) como referência de layout. O que ela mostra: {use}. Pegue a escala de espaçamento, a hierarquia tipográfica (tamanhos, pesos, comprimento de linha) e o grid. Não copie textos, imagens, logo, cores nem a marca. Traduza o que pegar para os tokens do DESIGN.md deste projeto e diga quais partes usou.",
+    "prompt": "Audite esta página contra a captura anexada de {name} ({host}). O que a referência mostra: {use}. Aponte o slop nesta página e onde ela perde a referência. Não reconstrua a página e não copie textos, imagens, logo, cores nem a marca.",
     "use": {
       "augen": "Uma imagem, muito respiro",
       "displace": "Título sobre foto sangrada",
@@ -99,9 +99,9 @@
     "iconsTitle": "Cards slop que ninguém aguenta mais",
     "iconsBody": "Icone de raio, foguete, brilhinho em todo quanto é card e essas side strip nos cards ninguém aguenta mais, alguém tem que te dizer. Ah, e esses 10 CTA's iguais aí na mesma tela? Teu usuário cansa só de bater o olho.",
     "loopsTitle": "Motion que não cala a boca",
-    "loopsBody": "Botão que cansa de pular nunca. Ponto de status piscando sem sentido nenhum. Parabéns, você é o melhor motion designer de todos, só que não. Vamo ajustar essa bagunça aí fazendo o básico bem feito.",
+    "loopsBody": "Botão que cansa de pular nunca. Ponto de status piscando sem sentido nenhum. Parabéns, você é o melhor motion designer de todos, só que não. A auditoria aponta a bagunça. Ela não ajusta.",
     "placeholdersTitle": "Uns SVG feio que tu acha lindo",
-    "placeholdersBody": "Chega dessas ilustração svg flat horrendas no teu site. Isso não é ilustração, é abominação. Bora juntar umas referências e promptar pra tua IA generativa gerar imagens de verdade, não esses lixos em forma de svg."
+    "placeholdersBody": "Chega dessas ilustração svg flat horrendas no teu site. Isso não é ilustração, é abominação. A auditoria aponta. Ela não gera imagem no lugar."
   },
   "install": {
     "title": "Escolha seu agente e instale em uma linha",
@@ -109,15 +109,15 @@
     "rowLabel": "Comando de instalação para {agent}"
   },
   "commands": {
-    "title": "Bora melhorar essa bomba de site",
+    "title": "Audita essa bomba de site",
     "exReview": "/antiwebslop revisa esta página e me fala tudo que tem de slop.",
-    "exBuild": "/antiwebslop monta uma sessão de hero nova pra mim, sem slop.",
-    "exGeneric": "/antiwebslop isso parece a landing de todo SaaS genérico que tem por aí. Faz parecer design de verdade.",
-    "exRestyle": "/antiwebslop reestiliza esse hero aqui pra mim.",
+    "exBuild": "/antiwebslop audita esse site aqui.",
+    "exGeneric": "/antiwebslop isso parece a landing de todo SaaS genérico que tem por aí. Aponta o slop.",
+    "exRestyle": "/antiwebslop analisa esse hero e aponta o slop.",
     "exPlaywright": "/antiwebslop abre esta página e roda QA visual em 1920×1080, 1440, 768 e 390 com Playwright e me diz o que quebrou.",
     "exGuidelines": "/antiwebslop audita minha UI seguindo a web-interface-guidelines da Vercel. Reporta achados em file:line.",
-    "exImageToCode": "/antiwebslop usa o image-to-code pra me ajudar a fazer algo parecido com essa imagem referência que te enviei.",
-    "exReference": "/antiwebslop colei uma referência. Usa ela pra orientar o design dessa página."
+    "exImageToCode": "/antiwebslop te mandei uma imagem de referência. Audita essa página contra ela e aponta o slop.",
+    "exReference": "/antiwebslop colei uma referência. Audita essa página contra ela e aponta o slop."
   },
   "eval": {
     "title": "Como a skill é medida",

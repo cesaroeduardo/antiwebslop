@@ -2,18 +2,18 @@
 
 Some elements carry content: a funding badge, an avatar row, a logo strip, a testimonial, a
 number, a label, a product shot. None of them is slop by nature. They read as slop when they are
-**untrue, meaningless or badly made**. So the two halves of this skill treat them differently:
+**untrue, meaningless or badly made**. The report recommends a repair. You do not edit the page,
+delete the element, or leave a TODO in their code.
 
 - **Detect (lint, review):** keep flagging them. The tell is real; most of the time the element
   is invented or careless.
-- **Fix (rebuild, audit fix):** repair the element. Make it true, give it a job, and craft it into
-  the page's type and color system. Do not delete it to make the warning go away.
+- **Recommend (in the report):** repair the element. Make it true, give it a job, and craft it into
+  the page's type and color system. Do not recommend deleting it just to make the warning go away.
 
-**Remove only when there is no real data behind it.** Then say so in the reply and ask for the
-real thing ("I took the 10k+ avatar row out: there is no source for the count. Send me the real
-number or three customers who agreed to be shown and I will put it back"). In code, leave a
-`TODO(content): …` where it was so the slot is visible. Never drop it silently, and never
-replace one invention with another.
+**Recommend removal only when there is no real data behind it.** Say so in the report and ask for
+the real thing ("The 10k+ avatar row has no source for the count. Send the real number, or three
+customers who agreed to be shown."). Recommend a `TODO(content): …` so the slot stays visible.
+Do not delete it yourself, and never replace one invention with another.
 
 A repaired element passes three checks:
 

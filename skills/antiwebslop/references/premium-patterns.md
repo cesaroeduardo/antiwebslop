@@ -6,12 +6,12 @@ patterns worth reaching for. Each one is stated inside this skill's own rules
 those rules, the entry keeps the idea and drops or restates the parameter; if the idea itself
 breaks a rule, it goes to "Considered and rejected" below.
 
-Pick **one signature pattern per page plus 2–4 quiet supporting ones**, and never let two compete
-for the same viewport. Check every entry's **Slop risk** line before shipping it.
+Recommend **one signature pattern per page plus 2–4 quiet supporting ones** in the report, and never let two compete
+for the same viewport. Check every entry's **Slop risk** line before you name it. Do not implement or ship them.
 
 Proof and announcement elements (funding badges, avatar rows, logo strips, testimonials, stats,
-labels, product shots) are not banned; invented or careless ones are. When fixing a page, repair
-them instead of deleting them: see [repair-not-remove.md](repair-not-remove.md).
+labels, product shots) are not banned; invented or careless ones are. In the report, recommend a repair
+instead of deletion: see [repair-not-remove.md](repair-not-remove.md). Do not edit the page.
 
 ## Intake
 

@@ -2,7 +2,7 @@
 
 # antiwebslop
 
-**A small, readable agent skill that keeps AI-built web pages from looking AI-built, and a way to prove it.**
+**An audit skill.** It identifies slop and generic web design from an anti-pattern catalog, explains why each hit matters, and delivers a report. It does not fix the page, and it does not generate the site.
 
 One skill folder, a zero-dependency lint, an optional Cursor hook, and a blind A/B eval kit.
 No binary, no network calls, no telemetry. You can read every file in about twenty minutes.
@@ -25,12 +25,13 @@ Until runs exist, the [slop gallery](gallery/index.html) shows what the lint cat
 
 ## What it does
 
-- **Tells the agent what not to ship.** 84 anti-patterns, each with how to spot it and what to do
-  instead: purple gradients, gradient text, glass, emoji bullets, "Unlock the power of", invented
+- **Audits against a catalog.** 84 anti-patterns, each with how to spot it and a recommended
+  alternative: purple gradients, gradient text, glass, emoji bullets, "Unlock the power of", invented
   testimonials and metrics, labels above headlines, decorative 01/02/03, bouncy easing, and more.
-- **Tells it what to do instead.** Type pairing and scale, a spacing scale, grid, color with one
+  The report names the hit. The skill does not apply the fix.
+- **Explains the craft it is judging.** Type pairing and scale, a spacing scale, grid, color with one
   accent, hierarchy, real content. Four surface types (persuade, operate, read, showcase) set how
-  hard to push.
+  hard the report pushes. These are the standard, not a build the skill runs.
 - **Keeps each project consistent.** A per-project `DESIGN.md` with product truth and a
   machine-readable `design-tokens` block. The lint flags fonts, colors, and radii outside it.
 - **Checks the result.** `slop-lint` (67 rules, `file:line` output, CI exit codes), optionally run
@@ -68,8 +69,8 @@ Notes:
   `antiwebslop/skills/antiwebslop` into `.agents/skills/`, `.cursor/skills/`, `.claude/skills/`,
   `~/.codex/skills/`, or `~/.grok/skills/`.
 
-The agent picks the skill up on requests like "build a landing page", "this looks generic", or
-"make it look less AI". Requirements: Node 18+ for the lint and hook. The skill text needs nothing.
+The agent picks the skill up on requests like "audit this site", "what's the slop on this hero", or
+"this looks generic, point it out". Requirements: Node 18+ for the lint and hook. The skill text needs nothing.
 
 ### Where the scripts end up
 

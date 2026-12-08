@@ -174,6 +174,13 @@ Everything else is a tint of these three, mixed in CSS (`color-mix`), so no extr
 - **Surfaces:** marketing
 - **Refs:** skill invoke patterns; `references/visual-qa-playwright.md`; `references/web-interface-guidelines.md`; `references/image-to-code.md`
 
+### 2026-12-08 — Commands are audits
+- **Context:** The skill audits slop. It does not build, restyle, or generate the page.
+- **Decision:** The eight `#commands` rows stay. Prompts that asked the skill to build a hero, restyle, or implement a reference now ask it to audit and point out the slop. The canvas copy prompt is an audit against the reference, not an implement-it prompt.
+- **Do not:** drop a row (the hairline list should not show a hole) or put shell commands in this section.
+- **Surfaces:** marketing
+- **Refs:** `site/messages/{en,pt,fr,es}.json` `commands`
+
 ## 12. References
 - Layout patterns (borrowed, not copied): useplanes.com (edgeless draggable card canvas, unequal feature cards, two-column FAQ with stacked accordion rows, link-column footer with a cropped wordmark), america.gov (stacked rounded media rows with the topic beside them), noone.is (headline bottom-left with copy and actions to its right, big tightly cropped imagery bleeding off the edge, image labels set inside the image).
 - Stack reference: falcaobatidos.com.br (Next.js 16 App Router on Vercel, Tailwind 4, next/font, Radix, lucide, GSAP + ScrollTrigger, Lenis).

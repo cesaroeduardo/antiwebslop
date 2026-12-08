@@ -1,7 +1,7 @@
 # Before / after examples
 
-Short, real-shaped examples. "Before" is what agents produce by default; "after" applies
-[anti-patterns](anti-patterns.md) and [craft](craft.md). The products are hypothetical.
+Short, real-shaped examples of what the report can recommend. "Before" is what agents produce by default; "after" applies
+[anti-patterns](anti-patterns.md) and [craft](craft.md). Do not write the after into the project. The products are hypothetical.
 
 ## 1. Hero (landing page for a match-history tracker)
 

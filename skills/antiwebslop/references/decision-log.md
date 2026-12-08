@@ -16,8 +16,8 @@ sibling `DESIGN-DECISIONS.md` if it grows past ~20 entries.
 - **Refs:** PR / URL / screenshot
 ```
 
-Log it when you lock a token, a ban, a composition rule, a dial change, or a source-of-truth change.
-Do not log routine fixes.
+When the report would lock a token, a ban, a composition rule, a dial change, or a source-of-truth change, include the proposed entry in the report. Do not append it to the project's files.
+Do not log routine findings.
 
 ## Example entry (from a past project — illustrative, not a rule)
 

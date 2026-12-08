@@ -1,6 +1,6 @@
 # Craft: what to do instead
 
-Defaults for when the project's tokens and `DESIGN.md` are silent. Project values always win.
+Defaults for when the project's tokens and `DESIGN.md` are silent. Cite them in the report as the recommended alternative. Do not apply them. Project values always win.
 
 ## Typography
 
