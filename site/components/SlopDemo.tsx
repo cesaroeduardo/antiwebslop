@@ -217,11 +217,11 @@ function PlaceholdersMock() {
     { v: 0 as const, delay: 3, className: 'w-[95%] -rotate-[5deg]' },
   ];
   const shot = (s: { v: 0 | 1 | 2; delay: number; className: string }, key: string) => (
-    <Mark key={key} tag="svg-placeholder" delay={s.delay} className={`mx-auto ${s.className}`}>
+    <div key={key} className={`mx-auto ${s.className}`}>
       <div className="aspect-[5/4] w-full">
         <BadIllustration variant={s.v} />
       </div>
-    </Mark>
+    </div>
   );
   return (
     <div className="absolute inset-0" style={{ backgroundColor: DEMO_BG }}>

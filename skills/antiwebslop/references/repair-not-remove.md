@@ -101,7 +101,7 @@ count, finding count, a High/Medium/Low bar), so the figures read as product, no
 location, a status, a section in a real sequence. It is set in the page's type system (the text
 size, a mono or small caps style used everywhere for metadata), not as a pill.
 
-**Slop:** "INTRODUCING", "Features", "New" in a tiny tracked pill over every heading.
+**Slop:** "INTRODUCING", "Features", "New" in a tiny tracked pill over every heading. The same uppercase label repeated down the page, or the primary colour spent on those labels, is the volume problem. One real metadata label is not.
 
 **Reference:** R4-arantxa-barcia-home sets role and city in small mono caps under the name;
 R2-quantinium-home runs a short metadata line along the top of the hero. Both are facts, set as
@@ -110,8 +110,9 @@ metadata, not decoration.
 ## Product mockups (#42)
 
 **Done right:** a real screenshot or a cropped piece of the real UI, with real or realistic
-content, framed simply (the page's radius, a hairline or no frame), large enough to read. A
-working embedded demo is better still.
+content, framed simply (the page's radius, a hairline or no frame), large enough to read. When
+the UI is too dense to rebuild, a cropped image in perspective, with a title and a short line
+and no decorative numerators. A working embedded demo is better still.
 
 **Slop:** dashboards, terminals and chat panes built from styled `div`s, floating UI cards with
 invented numbers, a tilted mock with a play button.

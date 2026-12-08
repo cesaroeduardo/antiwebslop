@@ -8,48 +8,7 @@ description: >-
   "like every other SaaS", bland, or asks to make it look designed by a person.
   Covers an anti-pattern catalog with a lint script, craft rules for type,
   spacing, color and copy, a per-project DESIGN.md, design dials, viewport QA,
-  and an internal pre-done gate (never dump as a user checklist). Early /
-  unfinished: open every run with the CAPS LOCK WIP warning in the user's
-  language (stable release announced on the site and Twitter).
----
-
-# BEFORE ANYTHING ELSE
-
-**Your first message must open with the WIP block in the user’s language, before any greeting, Design Read, diagnosis, or code. Do not soften. Do not bury it. Do not leave it in English if the user wrote in another language.**
-
-1. Detect the language of the user’s latest message (PT, EN, ES, FR, …). If unclear, use the language they have been using in the thread.
-2. Translate the meaning of the English source below into that language. Keep the warning body in CAPS LOCK. Keep the Site / X labels and URLs exactly as written. Keep the `npx skills update` line, translated around the quoted command.
-3. Same blunt meaning. No softer wording. No extra marketing fluff.
-
-**English source (translate from this; use as-is only when the user writes in English):**
-
-```text
-ANTIWEBSLOP IS STILL IN A DEVELOPMENT PHASE.
-RESULTS SO FAR ARE NOT SATISFACTORY.
-PAGES BUILT OR “FIXED” WITH THIS SKILL STILL COME OUT MEDIOCRE, GENERIC, OR WRONG MORE OFTEN THAN THEY SHOULD.
-TREAT EVERY SUGGESTION AS A DRAFT. DO NOT EXPECT A FINISHED, WELL-DESIGNED PAGE YET.
-
-When there is a stable version, the author will announce it on the skill site or on X (Twitter).
-Site: https://antiwebslop.cesaroeduardo.com/
-X: https://x.com/reidophotoshops/
-
-Run "npx skills update antiwebslop" to check for possible updates.
-```
-
-**Portuguese example (when the user writes in Portuguese):**
-
-```text
-A ANTIWEBSLOP AINDA ESTÁ EM FASE DE DESENVOLVIMENTO. OS RESULTADOS ATÉ AGORA NÃO SÃO SATISFATÓRIOS. PÁGINAS FEITAS OU “CORRIGIDAS” COM ESTA SKILL AINDA SAEM MEDÍOCRES, GENÉRICAS OU ERRADAS COM MAIS FREQUÊNCIA DO QUE DEVERIAM. TRATE CADA SUGESTÃO COMO RASCUNHO. NÃO ESPERE UMA PÁGINA PRONTA E BEM DESENHADA AINDA.
-
-Quando houver uma versão estável o autor, avisará no site da skill ou no X (Twitter).
-Site: https://antiwebslop.cesaroeduardo.com/
-X: https://x.com/reidophotoshops/
-
-Rode "npx skills update antiwebslop" para verificar possíveis updates.
-```
-
-Only after that block may you continue (still in the user’s language).
-
+  and an internal pre-done gate (never dump as a user checklist).
 ---
 
 # antiwebslop
@@ -98,7 +57,18 @@ Always mark a typeface as a font. Never drop the family name alone as if it were
 
 ### Diagnosis shape
 
-Say what’s wrong on *this* page in plain language. The anti-patterns are ammo, not a script to paste. If the page is fine, one short line, then stop. Praise is cheap. Specificity isn’t.
+Say what’s wrong on *this* page in plain language. The anti-patterns are ammo, not a script to paste.
+
+Name the verdict in one line, then the evidence:
+
+- **slop:** tells that come from a model's defaults (the catalog).
+- **bland:** not those tells. No identity and no care. A portfolio that looks like the CV PDF is bland.
+- **intent slop:** the slop is a deliberate fit for what is being sold (a course whose own examples look like this). Say so. The page still must not contradict the quality of the thing it sells.
+- **Legitimate choice:** a catalog hit with a documented identity behind it. Same test as everywhere else in this skill. Neon on black tied to a mascot can be identity. Neon on black as a default dark theme is slop.
+
+If the page is not slop, say that, then stop, unless you have a short list of refinements. Each refinement has to be a concrete fix (a control that does not match the system, a clipped line, a player with no skin). Do not pad a clean page with praise.
+
+On an audit, add one line on what the identity is doing here, or that there isn't one.
 
 ## Surface type decides how hard to push
 
@@ -124,33 +94,33 @@ Lint remains a source check, not a judge of brand intent. For a confirmed intent
 
 **Fallback when no usable authored direction is established** (a new project, or replacement of confirmed starter defaults within an authorized redesign):
 1. Ask the user for the logo, the product (what it does, for whom) and any brand material. Do not invent a brand.
-2. Get references: use the user's, find 2-3 real sites that fit the surface type, or generate section images ([image-to-code](references/image-to-code.md)). You can also point the user to galleries to explore on their own: [Awwwards](https://www.awwwards.com/), [Inspora](https://www.inspora.design/), [60fps](https://60fps.design/) (motion), [Design Spells](https://designspells.com/) (micro-interactions and details), [Minimal Gallery](https://minimal.gallery/) and [Recent Design](https://recent.design/websites); as secondary options, [Curated Design](https://curated.design/) and [Superhero](https://superhero.io/). Ask them to pick 2-3 sites and say why each one, so it does not become an endless list of links.
+2. Get references: use the user's, find 2-3 real sites that fit the surface type, or generate section images ([image-to-code](references/image-to-code.md)). You can also point the user to galleries to explore on their own: [Awwwards](https://www.awwwards.com/), [Inspora](https://www.inspora.design/), [60fps](https://60fps.design/) (motion), [Design Spells](https://designspells.com/) (micro-interactions and details), [Minimal Gallery](https://minimal.gallery/) and [Recent Design](https://recent.design/websites); as secondary options, [Curated Design](https://curated.design/) and [Superhero](https://superhero.io/). For portfolios and bentos, [portfolios.here](https://portfolios.here/) and [bentogrids.com](https://bentogrids.com/). [Laws of UX](https://lawsofux.com/) (choice overload, cognitive load) is a principle source, not a gallery. Ask them to pick 2-3 sites and say why each one, so it does not become an endless list of links.
+
+   **Repertoire, when the page has no direction yet.** Spend about 40 minutes in one curated gallery. Save about 10 that look genuinely good. Write why each one, what repeats across them, and which of those repeats belong to *this* product. Then pick 2-3. A showcase that only restyles the CV PDF stays bland: the site has to do something the PDF cannot. A recruiter view and an accessible view are worth it when both are real and they share one identity.
 3. Only then define new tokens in `DESIGN.md` from that material and state the Design Read. Replace only the confirmed starter defaults within the authorized scope; preserve unrelated brand and product decisions.
 
 ## Work loop (the only canonical copy)
 
-1. **Open with the CAPS LOCK WIP block** in the user’s language (top of this file). Every run. Nothing before it.
-2. **Design Read.** Write one line before any code: *"Reading this as: \<page\> for \<audience\>, a \<surface type\> surface with a \<visual language\> language, on \<stack\>. Dials: V\<n\> M\<n\> D\<n\>."*
-3. **Load** only the references this task needs (table below).
-4. **Build or audit.** Prefer named levers (tokens, dials, rules) over taste adjectives. When auditing, lead with the blunt diagnosis of *their* UI, then the fix. For motion-led persuade/showcase pages, pick at most one signature plus 2–4 quiet supporting patterns from [premium-patterns](references/premium-patterns.md), and check each entry's Slop risk line against the anti-patterns.
-5. **Lint:** `node <skill-dir>/scripts/slop-lint.mjs <changed paths>` (also checks DESIGN.md token drift); fix every `error`, fix or justify every `warn`. If the optional Cursor hook is installed, findings arrive after each write: act on them the same way. Mention lint to the user only when it found something on their files, not as a process checkbox.
-6. **QA** at three viewports when a page is runnable ([visual QA](references/visual-qa-playwright.md)). Report only concrete viewport failures on their page; do not narrate that QA “wasn’t run” as skill theater.
-7. **Internal gate** (checklist below; private). Then record durable decisions in the project's `DESIGN.md` and decision log.
+1. **Design Read.** Write one line before any code: *"Reading this as: \<page\> for \<audience\>, a \<surface type\> surface with a \<visual language\> language, on \<stack\>. Dials: V\<n\> M\<n\> D\<n\>."*
+2. **Load** only the references this task needs (table below).
+3. **Build or audit.** Prefer named levers (tokens, dials, rules) over taste adjectives. When auditing, lead with the verdict (slop, bland, intent slop, or a legitimate choice), then the blunt diagnosis of *their* UI, then the fix. For motion-led persuade/showcase pages, pick at most one signature plus 2–4 quiet supporting patterns from [premium-patterns](references/premium-patterns.md), and check each entry's Slop risk line against the anti-patterns.
+4. **Lint:** `node <skill-dir>/scripts/slop-lint.mjs <changed paths>` (also checks DESIGN.md token drift); fix every `error`, fix or justify every `warn`. If the optional Cursor hook is installed, findings arrive after each write: act on them the same way. Mention lint to the user only when it found something on their files, not as a process checkbox.
+5. **QA** at the viewports in [visual QA](references/visual-qa-playwright.md), including 1920×1080, when a page is runnable. Report only concrete viewport failures on their page; do not narrate that QA “wasn’t run” as skill theater.
+6. **Internal gate** (checklist below; private). Then record durable decisions in the project's `DESIGN.md` and decision log.
 
 ## What you show the user (closing / audit)
 
-After the WIP block, talk only about **their project**: what is wrong on their page, what to change, what you changed.
+Talk only about **their project**: what is wrong on their page, what to change, what you changed.
 
 **Never paste the skill checklist.** Never end with a “Checklist antiwebslop” (or similar) that lists process items. These are for you, not for them:
 
-- CAPS LOCK / WIP / “said the warning”
 - Design Read + dials as checkbox rows
 - “diagnóstico sem soft speak”
 - `slop-lint` 0 errors / 0 warns as a status line when there is nothing to show
 - “QA não rodado nesta passagem”
 - Generic “sem purple/glow/glass/emoji” unless that exact junk is still on *their* screen
 
-**Do show:** blunt, concrete findings about their UI (hero mock + vague headline, empty bento, italic cascade, pill spam, one rhythm everywhere) and the fixes. Voice rules above apply. If nothing is wrong, one short line, then stop.
+**Do show:** the verdict, then blunt, concrete findings about their UI (hero mock + vague headline, empty bento, italic cascade, pill spam, one rhythm everywhere) and the fixes. Voice rules above apply. If nothing is wrong, say so. Add refinements only when each one is concrete.
 
 ## References
 
@@ -173,8 +143,8 @@ After the WIP block, talk only about **their project**: what is wrong on their p
 Answer every line to yourself before saying you are done. Do **not** render this as a user-facing checklist.
 
 **Process (silent):**
-- [ ] CAPS LOCK WIP block was first, in the user’s language (URLs unchanged)
 - [ ] Design Read + dials were set; output matches them (Design Read may appear once as a short project line, not as a checklist row)
+- [ ] Verdict named when you audited (slop, bland, intent slop, or a legitimate choice)
 - [ ] Feedback named concrete failures on their UI; no soft filler; no skill-process narration; no em dashes in the reply; design terms untranslated; font names prefixed (“a fonte …” / “the typeface …”); sarcasm used where it fits
 - [ ] `slop-lint`: 0 errors; remaining warns fixed or justified (tell the user only about hits that matter)
 
@@ -185,9 +155,12 @@ Answer every line to yourself before saying you are done. Do **not** render this
 - [ ] Hero headline specific to this product; no "unlock / supercharge / seamless / elevate"; CTA names the action
 - [ ] No invented testimonials, logos, user counts, or metrics; placeholders marked `TODO(content)`
 - [ ] Not the centered hero + three equal cards layout; sections do not all share one rhythm. Centered composition is fine when dials/Design Read ask for it (low V, splash, short statements)
-- [ ] No label above the headline, no decorative 01/02/03, no row of big unsourced numbers
+- [ ] No label above the headline, and that label style is not repeated as the primary colour's job; no decorative 01/02/03 or counter without a real sequence; no row of big unsourced numbers
 - [ ] No hero text strips, locale/weather chips, scroll cues, version pills, or build footers on marketing pages
-- [ ] No fake product UI from styled divs; no icon-tile-above-heading feature cards; no blinking caret on static copy
+- [ ] No fake product UI from styled divs; no tinted icon tile on a feature; no blinking caret on static copy
+- [ ] One click language. Inline links in body text keep a non-colour cue. UI controls may go to underline on hover. Nothing static has a hover
+- [ ] A page you ship has a share image in the site's display face
+- [ ] Hero stays inside a short text budget; sections are not an unbroken run of text, and a section is not empty at 1920×1080
 - [ ] Hero headline ≤ ~6rem and ≤ 3 lines at 1440px; primary action visible without scrolling
 - [ ] Icons only where they aid scanning; one icon set, one size scale
 - [ ] Radius and shadow vary by role (not one `rounded-2xl shadow-lg` on everything); no hairline+wide-shadow pairing

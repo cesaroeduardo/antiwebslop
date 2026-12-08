@@ -1,7 +1,7 @@
 {
-  "version": "0.1.0",
-  "ruleCount": 57,
-  "catalogCount": 68,
+  "version": "1.0.0",
+  "ruleCount": 67,
+  "catalogCount": 84,
   "catalog": [
     {
       "title": "Color and surface",
@@ -16,8 +16,8 @@
             }
           ],
           "review": null,
-          "detect": "`from-purple-*`, `via-violet-*`, `to-indigo-*`, `linear-gradient(...)` with #6366f1 / #8b5cf6 / #7c3aed / #a855f7, colored `box-shadow` halos around buttons or cards.",
-          "instead": "Start from the brand's own color. Use flat fills; if a gradient is earned, keep it to two close stops of the same hue, used once."
+          "detect": "`from-purple-*`, `via-violet-*`, `to-indigo-*`, `linear-gradient(...)` with #6366f1 / #8b5cf6 / #7c3aed / #a855f7, colored `box-shadow` halos around buttons or cards. In review, also a gradient on the cover or hero whose stops are not this brand's colours (the lint only catches the purple set).",
+          "instead": "Start from the brand's own color. Use flat fills. A gradient is earned only when both stops come from the brand and it is used once. Otherwise a flat brand surface, a photo, or type."
         },
         {
           "n": 2,
@@ -76,8 +76,8 @@
           "title": "Neon-on-black dark mode",
           "lints": [],
           "review": null,
-          "detect": "#000 canvas with saturated cyan/magenta/lime glows and glowing borders.",
-          "instead": "An off-black canvas (#0E0F11 to #16171A), 2–3 surface steps, one accent at reduced chroma, `color-scheme: dark`."
+          "detect": "#000 canvas with saturated cyan/magenta/lime glows and glowing borders, used as a default dark theme.",
+          "instead": "An off-black canvas (#0E0F11 to #16171A), 2–3 surface steps, one accent at reduced chroma, `color-scheme: dark`. A saturated neon-on-black system is a legitimate choice when it is the documented identity (a mascot, one palette used consistently), not a glow dropped on a generic page. Same test as every other catalog hit."
         }
       ]
     },
@@ -234,12 +234,12 @@
           "lints": [
             {
               "id": "missing-wrap",
-              "severity": "info"
+              "severity": "warn"
             }
           ],
           "review": null,
-          "detect": "a multi-line title or description with a single word alone on the last line; or a display `h1`–`h3` / lead paragraph without wrap utilities when the file has no global `text-wrap` rule.",
-          "instead": "Titles: `text-balance` / `text-wrap: balance`. Descriptions: `text-pretty` / `text-wrap: pretty`. Confirm at 1440 and 390 in visual QA."
+          "detect": "a multi-line title, description, tag, caption, footnote, or hint under a button group with a single word alone on the last line; or a display `h1`–`h3`, lead paragraph, caption, or footnote without wrap utilities when the file has no global `text-wrap` rule.",
+          "instead": "Titles: `text-balance` / `text-wrap: balance`. Descriptions, captions, footnotes, and short hints: `text-pretty` / `text-wrap: pretty`. Confirm at 1920, 1440, and 390 in visual QA. A tag that breaks onto two lines is the same failure."
         }
       ]
     },
@@ -386,8 +386,8 @@
             }
           ],
           "review": null,
-          "detect": "a tiny uppercase, letter-spaced or pill-shaped label (\"INTRODUCING\", \"Features\", \"New\") on the line right before an H1–H3.",
-          "instead": "Delete it, or put its useful words into the heading. If the page needs wayfinding, use breadcrumbs or the nav."
+          "detect": "a tiny uppercase, letter-spaced or pill-shaped label (\"INTRODUCING\", \"Features\", \"New\") on the line right before an H1–H3. The same label style repeated across the page, especially when the primary colour is spent on those labels instead of the action.",
+          "instead": "Delete it, or put its useful words into the heading. At most one label style, used sparingly, and never as the colour carrier of the primary (see #63 and premium pattern 14). Wayfinding belongs in breadcrumbs or the nav. One eyebrow is not the tell. A page of them is."
         },
         {
           "n": 25,
@@ -399,8 +399,8 @@
             }
           ],
           "review": null,
-          "detect": "\"01 — Discover\", \"02\", \"03\" labels on sections that are not steps.",
-          "instead": "Number only things the reader must do or read in order (setup steps, a process). Otherwise the heading is enough."
+          "detect": "\"01 — Discover\", \"02 / 05\", a nav index, or a step number where the count and the order do not matter. A counter stacked on a numbered step counts twice.",
+          "instead": "Number a step only when the reader must take it in that order and the count means something (step 3 of 5). Otherwise the heading is enough. Do not add a counter beside a number that already has a job."
         },
         {
           "n": 26,
@@ -490,8 +490,8 @@
             }
           ],
           "review": null,
-          "detect": "em dashes on four or more lines of one file's visible copy (\"Fast — reliable — secure\").",
-          "instead": "Most dashes want to be a full stop. Keep a dash only where an aside really interrupts the sentence."
+          "detect": "em dashes on four or more lines of one file's visible copy (\"Fast — reliable — secure\"). The lint stays at that count. In review, also rewrite a dash in a headline or a microcopy label even under the count: it reads as generated copy, including in languages that use the dash.",
+          "instead": "A period, a comma, or a colon. Keep a dash only where an aside really interrupts the sentence. A decorative dash with no job goes too."
         },
         {
           "n": 33,
@@ -610,8 +610,8 @@
           "title": "Fake product UI mockups",
           "lints": [],
           "review": "design review",
-          "detect": "terminals, task lists, dashboards, or chat panes built from styled `div`s that do not show the real product.",
-          "instead": "Use a real screenshot, a cropped product UI, or leave the slot empty. Invented chrome reads as placeholder."
+          "detect": "terminals, task lists, dashboards, or chat panes built from styled `div`s that do not show the real product. Text-heavy fake chrome, decorative numerators, and a shadow under the drawing are the loud version.",
+          "instead": "A real screenshot, or the product as a cropped image in perspective, with a title and a short description and no decorative numerators. A sketch is fine when it is clearly a drawing. If you have no shot yet, leave `TODO(content): product screenshot`. Invented chrome reads as placeholder."
         },
         {
           "n": 43,
@@ -623,8 +623,8 @@
             }
           ],
           "review": null,
-          "detect": "a large icon in a rounded square stacked above a feature heading (the standard \"icon box + title + blurb\" card).",
-          "instead": "Put a small icon beside the heading, use a number, or drop the icon and lead with the title. The tile should not outrank the words."
+          "detect": "an icon in a rounded, tinted, or opaque square (any size) on a feature, or the stock set (bolt, rocket, sparkle) as the feature language. Cards in a row that each open with that tile are the usual shape.",
+          "instead": "A worked bento of real content, or one tailored icon family with no filled tile. A small icon beside the title is fine only when it is that family and it does not outrank the words. Do not swap the tile for a smaller tinted square and call it fixed."
         },
         {
           "n": 44,
@@ -845,8 +845,191 @@
           "title": "Generic AI hero assets",
           "lints": [],
           "review": "design review",
-          "detect": "the hero's footage, render or cut-out is stock generative material that could front any brand: neon rings around classical statues, chrome surrealism, NFT-style or mascot characters, rotating mandalas, vaporwave AI landscapes, glowing translucent flowers, an isolated object floating in a glass or chrome void, a silhouette walking toward a glowing portal. The technique around it (video hero, parallax, cut-out, crossfade) can be fine; the footage is the tell. Lint can't tell this from real footage, so check the rendered hero.",
-          "instead": "Show the real thing: the product, the people who make or use it, the place it happens. With none of those to hand, ship a type-only hero and ask for real media; don't fill the slot with atmosphere."
+          "detect": "the hero's footage, render or cut-out is stock generative material that could front any brand: neon rings around classical statues, chrome surrealism, NFT-style or mascot characters, rotating mandalas, vaporwave AI landscapes, glowing translucent flowers, an isolated object floating in a glass or chrome void, a silhouette walking toward a glowing portal. The same tell on a portrait: plastic skin, dead lighting, a face that could belong to anyone. Flat SVG illustrations and motion that \"smell\" generated count when they are not carrying a real identity. The technique around a shot (video hero, parallax, cut-out, crossfade) can be fine; the footage is the tell. Lint can't tell this from real footage, so check the rendered hero.",
+          "instead": "Show the real thing: the product, the people who make or use it, the place it happens. A person gets a real photo of that person, or no photo. An illustration is fine when it is this brand's, and a phone or board mockup should look like the object (real device, avatars that are not copies of each other). With none of that to hand, ship a type-only hero and ask for real media. Don't fill the slot with atmosphere."
+        }
+      ]
+    },
+    {
+      "title": "Chrome, density, and shipping",
+      "items": [
+        {
+          "n": 69,
+          "title": "Nav overload or a menu you cannot find",
+          "lints": [],
+          "review": "design review",
+          "detect": "More than about 7 top-level destinations with no grouping, or a menu control with no hamburger, label, or other affordance a reader finds at a glance. Past ~7 options people stall (choice overload).",
+          "instead": "Group into 7 or fewer. Merge siblings into one filterable page. Use a tree or sidebar for a large catalog. The control should look like a menu. A count of links is not linted: footers and docs false-positive."
+        },
+        {
+          "n": 70,
+          "title": "Mixed icon styles and glyph arrows",
+          "lints": [
+            {
+              "id": "icon-style-mix",
+              "severity": "info"
+            }
+          ],
+          "review": null,
+          "detect": "Two stroke or fill styles on one view, typed `→` `←` `↓` mixed with SVG icons, or a native arrow character used as back or next.",
+          "instead": "One family, one stroke, one size grid. If the identity is ASCII, use ASCII everywhere, including the arrow (`<--`), and keep it off charts and data."
+        },
+        {
+          "n": 71,
+          "title": "Border and divider overuse",
+          "lints": [
+            {
+              "id": "border-overuse",
+              "severity": "warn"
+            }
+          ],
+          "review": null,
+          "detect": "A border on most surfaces, a divider between every section or row, or a border colour that shouts. Hairline token borders are not this.",
+          "instead": "Separate with space and surface steps. Keep a divider where it groups data. Soften a kept border toward the surface (about 1.3:1). Run a divider the full width, or not at all."
+        },
+        {
+          "n": 72,
+          "title": "Pure black or heavy shadows",
+          "lints": [
+            {
+              "id": "black-shadow",
+              "severity": "warn"
+            }
+          ],
+          "review": null,
+          "detect": "`box-shadow` with `#000` or `rgba(0,0,0,…)` above about 0.25 opacity, or a large black blur under cards and images.",
+          "instead": "No shadow, or a low-opacity shadow tinted from the surface. Depth comes from surface steps. A hard offset shadow only if the whole language is neobrutalist (#30)."
+        },
+        {
+          "n": 73,
+          "title": "Translucent buttons as the main style",
+          "lints": [
+            {
+              "id": "opacity-button",
+              "severity": "info"
+            }
+          ],
+          "review": null,
+          "detect": "A translucent fill (`bg-white/10`, `bg-black/20`, `rgba` background) as the button's resting style, or a ghost-tint button competing with a solid one.",
+          "instead": "One button language. Primary is a solid brand fill. Secondary is an outline or a text link with a real hover, not a see-through fill. `hover:opacity` on a solid button is not this."
+        },
+        {
+          "n": 74,
+          "title": "Inconsistent click affordance",
+          "lints": [
+            {
+              "id": "hover-non-clickable",
+              "severity": "info"
+            }
+          ],
+          "review": null,
+          "detect": "Links and buttons styled differently in different blocks, or a hover (lift, glow, colour) on something with no `href`, button, or handler.",
+          "instead": "One rule for the site. On nav, cards, and other UI controls, weight can mean clickable and the underline appears on hover. Inline links in body text keep a non-colour cue at rest (underline or equivalent): colour alone must not identify a link (WCAG 1.4.1). Hover never lands on static text."
+        },
+        {
+          "n": 75,
+          "title": "Native media controls on an identity-rich page",
+          "lints": [
+            {
+              "id": "native-controls",
+              "severity": "warn"
+            }
+          ],
+          "review": null,
+          "detect": "`<video controls>` or `<audio controls>` wearing the browser skin on a page that otherwise has an identity.",
+          "instead": "A custom control in the site's tokens (play, scrub, mute, fullscreen, captions), keyboard operable, with the nested-radius rule (#81). Unstyled `<select>` and range inputs are not linted: restyle them on a designed marketing or showcase surface, and keep the product kit's native controls on operate UI."
+        },
+        {
+          "n": 76,
+          "title": "The same tag on every card",
+          "lints": [
+            {
+              "id": "repeated-tag",
+              "severity": "warn"
+            }
+          ],
+          "review": null,
+          "detect": "One label repeated on every card in a group. A tag longer than about three words, or a tag that wraps to two lines, is the same family of failure (#67).",
+          "instead": "A tag that differs and carries information, or no tag. Keep the text short enough for one line."
+        },
+        {
+          "n": 77,
+          "title": "Text budget blown",
+          "lints": [
+            {
+              "id": "hero-word-budget",
+              "severity": "info"
+            }
+          ],
+          "review": null,
+          "detect": "A hero with roughly 25 or more words on screen, two or more text-only sections in a row, or a block so full that nothing is left to look at. The lint only counts words in an `h1`. The rest is review. Cognitive load: the eye gets tired.",
+          "instead": "One claim in the hero. Break a text run with a real image or illustration. Give each section one subject. A section that is empty next to the others at 1920px is the other failure: fill it or cut it."
+        },
+        {
+          "n": 78,
+          "title": "Missing share image",
+          "lints": [
+            {
+              "id": "missing-og",
+              "severity": "error"
+            }
+          ],
+          "review": null,
+          "detect": "A page-level HTML document (`<!doctype html>` plus `<head>`) with no `og:image` and no framework `openGraph` image.",
+          "instead": "A 1200×630 image in the site's real display face, on-brand. Check the preview before shipping. The share card does not get a friendlier font than the site."
+        },
+        {
+          "n": 79,
+          "title": "Colour or type that is not the brand",
+          "lints": [],
+          "review": "design review",
+          "detect": "A primary or accent that is not in the logo or brand assets, one word in a colour nothing else uses, or a share image set in a different face from the site. Off-token hex is already #35.",
+          "instead": "Derive tokens from the logo and the brand assets. Let the brand's shapes lead (a hover that echoes a brand object). Write the reason in DESIGN.md when a colour is new."
+        },
+        {
+          "n": 80,
+          "title": "Unnatural action labels",
+          "lints": [],
+          "review": "design review",
+          "detect": "An action label in the infinitive, or another mood that does not match how that language addresses a user (\"Ligar o som\" where the imperative is the natural label). A hero line whose verb does not read naturally is the same check.",
+          "instead": "Imperative, one verb, the same pattern on every control. Read the label out loud."
+        },
+        {
+          "n": 81,
+          "title": "Nested radius that ignores the padding",
+          "lints": [
+            {
+              "id": "nested-radius",
+              "severity": "info"
+            }
+          ],
+          "review": null,
+          "detect": "An inner corner whose radius is greater than or equal to its parent's while the parent is padded, so the inner corner collides with the outer one.",
+          "instead": "Inner radius = outer radius − padding. The same radius only when the inner edge sits flush."
+        },
+        {
+          "n": 82,
+          "title": "Borrowed cursor effects",
+          "lints": [],
+          "review": "design review",
+          "detect": "A trailing cursor, cursor label, or follower copied from a common demo (the Figma-style cursor in particular) because it is fashionable. It tires, and a lot of people already use it.",
+          "instead": "Change it until it belongs to this brand, or leave the system cursor alone. A skip control does not make a saturated effect original (#29)."
+        },
+        {
+          "n": 83,
+          "title": "A section in a different identity",
+          "lints": [],
+          "review": "design review",
+          "detect": "A tab or section set in a different type, ornament, and tone from the rest, with no stated reason. It looks pasted in.",
+          "instead": "One system. If the shift is deliberate, write the reason in DESIGN.md and make the transition obvious. Otherwise merge it back."
+        },
+        {
+          "n": 84,
+          "title": "Cover gradient with no brand origin",
+          "lints": [],
+          "review": "design review",
+          "detect": "A gradient on the cover or hero whose stops are not taken from the brand. The purple case is already an error (#1). This entry is the rest: a wash that showed up because a cover \"needs\" a gradient.",
+          "instead": "A flat brand surface, a photo, or type. Two close stops of a brand hue, used once, is the only earned gradient (#1)."
         }
       ]
     }
@@ -854,10 +1037,16 @@
   "lintSamples": {
     "a": {
       "file": "landing.html",
-      "errors": 9,
-      "warnings": 8,
-      "info": 4,
+      "errors": 10,
+      "warnings": 9,
+      "info": 3,
       "lines": [
+        {
+          "loc": "landing.html:1",
+          "severity": "error",
+          "rule": "missing-og",
+          "msg": "page has no og:image; add a 1200×630 share image in the display face"
+        },
         {
           "loc": "landing.html:6",
           "severity": "error",
@@ -925,6 +1114,12 @@
           "msg": "generic AI marketing copy; say what the product does, concretely"
         },
         {
+          "loc": "landing.html:21",
+          "severity": "warn",
+          "rule": "missing-wrap",
+          "msg": "display title without text-balance / text-wrap: balance; avoid a lone last-line word"
+        },
+        {
           "loc": "landing.html:22",
           "severity": "error",
           "rule": "slop-copy",
@@ -964,10 +1159,16 @@
     },
     "b": {
       "file": "v2-landing.html",
-      "errors": 0,
-      "warnings": 14,
-      "info": 1,
+      "errors": 1,
+      "warnings": 16,
+      "info": 0,
       "lines": [
+        {
+          "loc": "v2-landing.html:1",
+          "severity": "error",
+          "rule": "missing-og",
+          "msg": "page has no og:image; add a 1200×630 share image in the display face"
+        },
         {
           "loc": "v2-landing.html:5",
           "severity": "warn",
@@ -979,6 +1180,12 @@
           "severity": "warn",
           "rule": "hard-offset-shadow",
           "msg": "zero-blur offset shadow; only if the project really is neobrutalist"
+        },
+        {
+          "loc": "v2-landing.html:6",
+          "severity": "warn",
+          "rule": "black-shadow",
+          "msg": "pure black or heavy shadow; tint it from the surface or drop it"
         },
         {
           "loc": "v2-landing.html:7",
@@ -1003,6 +1210,12 @@
           "severity": "warn",
           "rule": "placeholder-name",
           "msg": "placeholder person/company; fake testimonials must not ship"
+        },
+        {
+          "loc": "v2-landing.html:14",
+          "severity": "warn",
+          "rule": "missing-wrap",
+          "msg": "display title without text-balance / text-wrap: balance; avoid a lone last-line word"
         },
         {
           "loc": "v2-landing.html:15",
@@ -1061,11 +1274,11 @@
       "info": 0
     }
   },
-  "hookReply": "slop-lint (design check) on the file you just wrote: 9 error, 8 warn.\nsrc/landing.html:6 error cream-terracotta: stock \"AI editorial\" cream/terracotta palette\nsrc/landing.html:7 error purple-gradient: purple/indigo/violet gradient or glow; derive color from the brand\nsrc/landing.html:8 error gradient-text: gradient-text headline; use solid ink and weight/size for emphasis\nsrc/landing.html:9 warn glassmorphism: backdrop blur; use opaque surfaces unless content really scrolls underneath\nsrc/landing.html:10 warn blur-blob: decorative blur blob/orb; use real imagery or space\nsrc/landing.html:11 error transition-all: transition all; list properties (opacity, transform)\nsrc/landing.html:12 warn outline-none: focus outline removed; add a focus-visible replacement\nsrc/landing.html:13 warn cream-terracotta: stock \"AI editorial\" cream/terracotta palette\nsrc/landing.html:14 warn motion-no-reduce: animation without prefers-reduced-motion / motion-safe guard\nsrc/landing.html:20 error emoji-decoration: emoji used as bullet/icon/badge; use real markers, an icon set, or nothing\nsrc/landing.html:21 error slop-copy: generic AI marketing copy; say what the product does, concretely\nsrc/landing.html:22 error slop-copy: generic AI marketing copy; say what the product does, concretely\nsrc/landing.html:23 warn generic-cta: generic CTA text; name the action and object (or drop repeated View more / Learn more on every card)\nsrc/landing.html:24 warn fake-proof: unverified social proof or metric; use real, sourced data or remove\nsrc/landing.html:27 error emoji-decoration: emoji used as bullet/icon/badge; use real markers, an icon set, or nothing\nsrc/landing.html:29 warn placeholder-name: placeholder person/company; fake testimonials must not ship\nsrc/landing.html:30 error slop-copy: generic AI marketing copy; say what the product does, concretely\nFix every error. For each warn, fix it or keep it with a one-line reason in a `slop-lint-disable-line` comment.",
+  "hookReply": "slop-lint (design check) on the file you just wrote: 10 error, 9 warn.\nsrc/landing.html:1 error missing-og: page has no og:image; add a 1200×630 share image in the display face\nsrc/landing.html:6 error cream-terracotta: stock \"AI editorial\" cream/terracotta palette\nsrc/landing.html:7 error purple-gradient: purple/indigo/violet gradient or glow; derive color from the brand\nsrc/landing.html:8 error gradient-text: gradient-text headline; use solid ink and weight/size for emphasis\nsrc/landing.html:9 warn glassmorphism: backdrop blur; use opaque surfaces unless content really scrolls underneath\nsrc/landing.html:10 warn blur-blob: decorative blur blob/orb; use real imagery or space\nsrc/landing.html:11 error transition-all: transition all; list properties (opacity, transform)\nsrc/landing.html:12 warn outline-none: focus outline removed; add a focus-visible replacement\nsrc/landing.html:13 warn cream-terracotta: stock \"AI editorial\" cream/terracotta palette\nsrc/landing.html:14 warn motion-no-reduce: animation without prefers-reduced-motion / motion-safe guard\nsrc/landing.html:20 error emoji-decoration: emoji used as bullet/icon/badge; use real markers, an icon set, or nothing\nsrc/landing.html:21 error slop-copy: generic AI marketing copy; say what the product does, concretely\nsrc/landing.html:21 warn missing-wrap: display title without text-balance / text-wrap: balance; avoid a lone last-line word\nsrc/landing.html:22 error slop-copy: generic AI marketing copy; say what the product does, concretely\nsrc/landing.html:23 warn generic-cta: generic CTA text; name the action and object (or drop repeated View more / Learn more on every card)\nsrc/landing.html:24 warn fake-proof: unverified social proof or metric; use real, sourced data or remove\nsrc/landing.html:27 error emoji-decoration: emoji used as bullet/icon/badge; use real markers, an icon set, or nothing\nsrc/landing.html:29 warn placeholder-name: placeholder person/company; fake testimonials must not ship\nsrc/landing.html:30 error slop-copy: generic AI marketing copy; say what the product does, concretely\nFix every error. For each warn, fix it or keep it with a one-line reason in a `slop-lint-disable-line` comment.",
   "comparison": [
     [
       "Size",
-      "One skill folder, ~5 KB entry file, plain Markdown + ~375 lines of JS"
+      "One skill folder, ~16 KB entry file, plain Markdown + ~630 lines of JS"
     ],
     [
       "Runtime",
@@ -1077,7 +1290,7 @@
     ],
     [
       "Detection",
-      "57 source rules + DESIGN.md token drift"
+      "67 source rules + DESIGN.md token drift"
     ],
     [
       "Agents",
@@ -1141,6 +1354,39 @@
       "by": "Viktor Oddy",
       "license": "MIT",
       "note": "premium motion and composition patterns, mined into `premium-patterns.md`."
+    },
+    {
+      "name": "portfolios.here",
+      "url": "https://portfolios.here/",
+      "by": null,
+      "license": null,
+      "note": "a curated set of personal sites for the repertoire method. Saved, not mined."
+    },
+    {
+      "name": "bentogrids.com",
+      "url": "https://bentogrids.com/",
+      "by": null,
+      "license": null,
+      "note": "a gallery of bento layouts. Saved, not mined."
+    },
+    {
+      "by": null,
+      "license": null,
+      "note": "a reference for structure and for applying a brand. Saved, not mined."
+    },
+    {
+      "name": "Laws of UX",
+      "url": "https://lawsofux.com/",
+      "by": null,
+      "license": null,
+      "note": "choice overload and cognitive load, the named basis for nav and text-budget rules."
+    },
+    {
+      "name": "opengraph.xyz",
+      "url": "https://www.opengraph.xyz/",
+      "by": null,
+      "license": null,
+      "note": "a preview of the share card, used to check the missing share image."
     }
   ]
 }

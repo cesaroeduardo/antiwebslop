@@ -56,10 +56,18 @@ test('clean fixtures stay clean with their own DESIGN.md tokens', () => {
   assert.equal(r.summary.errors + r.summary.warnings, 0, JSON.stringify(r.results, null, 2));
 });
 
+test('v4 review rules fire on the review fixture', () => {
+  const r = json('tests/fixtures/slop/v4-review.html');
+  for (const id of ['black-shadow', 'opacity-button', 'native-controls', 'hover-non-clickable',
+    'border-overuse', 'repeated-tag', 'missing-og', 'nested-radius', 'icon-style-mix',
+    'hero-word-budget', 'missing-wrap'])
+    assert.ok(r.summary.byRule[id] > 0, `rule ${id} should fire (got ${JSON.stringify(r.summary.byRule)})`);
+});
+
 test('--list-rules prints every rule', () => {
   const r = run('--list-rules');
   assert.equal(r.code, 0);
-  assert.match(r.out, /^57 rules$/m);
+  assert.match(r.out, /^67 rules$/m);
 });
 
 test('clean fixtures produce no errors or warnings', () => {

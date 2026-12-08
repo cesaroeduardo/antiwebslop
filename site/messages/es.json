@@ -92,7 +92,7 @@
     "wordsAlt": "Una landing page SaaS genérica con cada señal nueva contorneada y etiquetada: label-above-headline, em-dash-density, pulsing-dot, big-number-row, section-numbering y side-stripe.",
     "iconsAlt": "Detalle de una cuadrícula de seis tarjetas, cada una con icono violeta, franja lateral, frases de marketing genéricas y enlace View more, etiquetadas icon-soup, generic-cta y side-tab-border. La columna derecha queda recortada.",
     "loopsAlt": "Detalle de un panel cyber: wordmark CYBER. etiquetado period-logo, insignia All systems online con punto verde pulsante etiquetada attention-loop, y botón INITIALIZE_ que rebota etiquetado bounce-easing.",
-    "placeholdersAlt": "Detalle de un hero mal compuesto: eslogan centrado, ilustraciones SVG flat baratas en ángulos torcidos etiquetadas svg-placeholder, y orbes morados con blur etiquetados blur-blob.",
+    "placeholdersAlt": "Detalle de un hero mal compuesto: eslogan centrado, ilustraciones SVG flat baratas en ángulos torcidos, y orbes morados con blur etiquetados blur-blob.",
     "rulesAria": "Reglas del lint",
     "wordsTitle": "Copy haciéndose pasar por diseño",
     "wordsBody": "Label minúsculo encima de cada puta headline. Em dash por todos lados. Copy del tipo «No es X. Es Y.» que no le dice nada al usuario. A la basura con todo eso y escribe una copy que atraiga la mirada.",
@@ -114,7 +114,7 @@
     "exBuild": "/antiwebslop monta una sección de hero nueva para mí, sin slop.",
     "exGeneric": "/antiwebslop esto parece la landing de cualquier SaaS genérico que hay por ahí. Que parezca diseño de verdad.",
     "exRestyle": "/antiwebslop reestiliza este hero para mí.",
-    "exPlaywright": "/antiwebslop abre esta página y corre QA visual en los breakpoints principales con Playwright y dime qué se rompió.",
+    "exPlaywright": "/antiwebslop abre esta página y corre QA visual en 1920×1080, 1440, 768 y 390 con Playwright y dime qué se rompió.",
     "exGuidelines": "/antiwebslop audita mi UI siguiendo las web-interface-guidelines de Vercel. Reporta hallazgos en file:line.",
     "exImageToCode": "/antiwebslop usa image-to-code para ayudarme a hacer algo parecido a esta imagen de referencia que te envié.",
     "exReference": "/antiwebslop pegué una referencia. Úsala para orientar el diseño de esta página."
@@ -170,6 +170,47 @@
     "searchLabel": "Buscar en el changelog",
     "searchPlaceholder": "Buscar títulos y notas…",
     "monthLabel": "Filtrar por mes",
-    "empty": "Ninguna entrada coincide con esa búsqueda."
+    "empty": "Ninguna entrada coincide con esa búsqueda.",
+    "notes": {
+      "v100": {
+        "title": "Versión 1.0: catálogo, veredictos y lint a partir de una revisión de diseño",
+        "items": [
+          "El catálogo tiene 84 anti-patterns. Las entradas 69–84 cubren nav sobrecargada, iconos de estilos mezclados, exceso de bordes, sombra negra, botón translúcido, hover en un elemento que no es clicable, controles nativos de media, el mismo tag en cada card, un hero que no para, share image ausente, color o type que no es la marca, etiquetas de acción artificiales, radius anidado, cursor prestado, una sección en otra identidad, y un gradiente de portada sin origen de marca.",
+          "Ajustamos #24 (volumen de labels), #25 (contador solo cuando el número importa), #32 (guiones en headlines y microcopy), #42 (producto en perspectiva), #43 (tile de icono con fondo), #67 (texto pequeño, ahora warning, captions incluidas) y #68 (retrato generado y SVG plano). #6 mantiene la prohibición del neón sobre negro, con excepción solo para una identidad documentada.",
+          "Los veredictos tienen nombre: slop, bland, intent slop y elección deliberada legítima. Una página sin nada que cortar puede recibir una lista corta de refinamientos concretos. No recibe elogio.",
+          "La affordance de los links sigue WCAG 1.4.1. La nav y los controles de UI usan peso, con subrayado en hover. Los links en el cuerpo del texto mantienen una pista que no es solo color, en reposo.",
+          "El QA visual suma 1920×1080 y una pasada de bugs: recorte, sección vacía, viuda en texto pequeño, link roto, labels superpuestos, hover de menú que falla, y barra nativa de video.",
+          "Repertorio: una galería curada, unos diez favoritos, una nota de lo que se repite, y luego dos o tres movimientos. Los premium candidates 16–20 son un cambio de modo de audiencia, un bento con contenido real, UI de producto en perspectiva, nav agrupada con filtros, y un hover derivado de la marca. Las filas R14–R18 del inbox quedan guardadas, no minadas. Siguen siendo candidates hasta un eval.",
+          "slop-lint tiene 67 reglas. Nuevas: black-shadow, opacity-button, native-controls, hover-non-clickable, border-overuse, repeated-tag, missing-og, nested-radius, icon-style-mix, hero-word-budget. missing-wrap ahora es warning y también cubre captions y footnotes. El conteo de links en la nav, los select nativos y la detección de gradiente solo púrpura quedan como estaban. No hay regla svg-placeholder; el sitio deja de citar ese tag.",
+          "El aviso de WIP se fue. Una thread de revisión de experto es una fuente aceptada, junto a un validation run. No reemplaza un run con nota, y no autoriza nombrar los sitios revisados. Los disclaimers de datos ficticios se quedan: la regla de honestidad gana a una anotación tachada."
+        ]
+      },
+      "v010": {
+        "title": "Primer corte público",
+        "items": [
+          "Carpeta de la skill con catálogo de anti-patterns, reglas de craft y un brief DESIGN.md por proyecto",
+          "slop-lint sin dependencias, salida file:line y hook opcional de post-escritura en Cursor",
+          "Kit de eval A/B ciego (rúbrica + protocolo); todavía no hay runs con nota",
+          "Rutas de instalación para Cursor, Codex, Claude Code, Grok y npx skills",
+          "Sitio en inglés, portugués brasileño, francés y español"
+        ]
+      },
+      "preserveDesign": {
+        "title": "Contexto antes de reemplazar decisiones del design system",
+        "items": [
+          "Un match del catálogo y la severidad del lint, solos, ya no autorizan reemplazar tokens heredados o patrones compartidos en ninguna superficie",
+          "Hace falta evidencia de contexto, un fallo concreto y un alcance autorizado; prefiere un arreglo local con los tokens que ya existen",
+          "Conserva decisiones de marca inciertas y documenta excepciones confirmadas, sin disculpar un fallo de accesibilidad o de honestidad del contenido",
+          "Escenarios de revisión en par para una elección de marca intencional, un default de starter y un arreglo local de accesibilidad; no se alega ningún resultado de A/B ciego"
+        ]
+      },
+      "sitePage": {
+        "title": "Página de changelog en el sitio",
+        "items": [
+          "Nueva página /changelog con búsqueda y filtro por mes",
+          "Enlace en el header y en el footer de cada locale"
+        ]
+      }
+    }
   }
 }

@@ -14,6 +14,7 @@ playwright-cli install-browser chromium
 
 ```bash
 playwright-cli open http://localhost:3000
+playwright-cli resize 1920 1080 && playwright-cli screenshot
 playwright-cli resize 1440 900  && playwright-cli screenshot
 playwright-cli resize 768 1024  && playwright-cli screenshot
 playwright-cli resize 390 844   && playwright-cli screenshot
@@ -26,15 +27,17 @@ playwright-cli snapshot          # accessibility tree, for focus/labels review
 
 | Name | Size |
 |---|---|
+| Large desktop | 1920×1080 |
 | Desktop | 1440×900 |
 | Tablet | 768×1024 |
 | Mobile | 390×844 |
 
 ## What to flag
 
-- **Layout:** clipping, horizontal overflow, sticky elements covering content or focus, broken grid at tablet.
+- **Layout:** clipping, horizontal overflow, sticky elements covering content or focus, broken grid at tablet. At 1920×1080, text clipped by the viewport and sections that go empty beside their neighbours.
 - **Hierarchy:** no clear first read (blur test), competing primary buttons, headline and CTA below the fold on mobile.
-- **Type:** widow (lone last-line word) on titles or lead copy at 1440 and 390; missing `text-balance` / `text-pretty`.
+- **Type:** widow (lone last-line word) on titles, leads, tags, captions, and footnotes at 1920, 1440, and 390; missing `text-balance` / `text-pretty`. A link that breaks mid-word under a button row.
+- **Bugs, not taste:** overlapping chart or axis labels, a menu hover that glitches instead of morphing, a control that does not match the rest of the icon set, a native video bar on an identity-rich page.
 - **Slop:** anything from the [anti-pattern catalog](anti-patterns.md) that the lint cannot see: default centered-everything without a dial/Design Read reason, identical section rhythm, icon soup, stock imagery, uniform card look. Intentional centered/low-V layouts are not slop.
 - **A11y:** low contrast, invisible focus, motion without reduced-motion support.
 - **Dials:** does the screenshot match the stated V/M/D? (see [dials](dials.md))

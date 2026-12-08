@@ -63,11 +63,16 @@ built without the image.
 | R11-efficense-home | <https://www.efficense.com/> | screenshot, gallery unknown | 2026-10-30 | product marketing | — | — | rejected: grid-line background (#46), floating UI cards (#42), avatar stack (#12), icon orbit (#16), toggle eyebrow above the headline (#24) | analyzed |
 | R12-kavana-home | unknown (screenshot only) | screenshot, gallery unknown | 2026-10-30 | landing | — | — | rejected: gradient headline (#2), neon cubes on black (#6), glow (#47), generic 3D track (#68), 'Empowering', 'cutting-edge', 'seamlessly', 'revolutionize' (#20), 'powered by' badge (#24) | analyzed |
 | R13-beew-home | <https://beew.studio/> | screenshot, gallery unknown | 2026-10-30 | landing | — | — | rejected: blurred gradient form (#4, #47), tag pills above the headline (#24), client logo marquee (#22, #29); worth noting: the press card with a real team photo and a funding headline is a fair proof form (typo 'as raised') | analyzed |
+| R14-portfolios-here | <https://portfolios.here/> | the directory itself | 2026-12-08 | portfolio | A curated set of personal sites to build a repertoire from: save about 10, write what repeats. Not one pattern. | #83 | not mined; do not copy a page | saved |
+| R15-bentogrids | <https://bentogrids.com/> | the directory itself | 2026-12-08 | landing | A gallery of bento layouts. Use it to see unequal tiles with real content, which is candidate 17. Not one pattern. | #11, #43 | not mined; equal icon tiles in the gallery are still #43 | saved |
+| R17-laws-of-ux | <https://lawsofux.com/> | principle source | 2026-12-08 | — | Choice overload and cognitive load, the named basis for #69 and #77. Not a visual pattern. | #69, #77 | not a site to restyle from | saved |
+| R18-opengraph-xyz | <https://www.opengraph.xyz/> | checker | 2026-12-08 | — | A preview of the share card. Use it to check #78. Not a visual pattern. | #78 | not a site to restyle from | saved |
 
 R1–R13 are hero sections Eduardo sent as screenshots on 2026-10-30; the images live off-repo in
 `/workspace/premium-refs/<id>/`. Rejected rows keep "—" for the move and list what the page
-commits. No row is a candidate yet; mining comes next. Pattern-map gaps these rows speak to are
-listed under "References on file" in [pattern-map.md](pattern-map.md).
+commits. R1–R13 are not candidates yet; mining comes next. R14–R18 were logged from the
+2026-12 expert-review thread. They stay `saved` until someone reads them and mines a move.
+Pattern-map gaps these rows speak to are listed under "References on file" in [pattern-map.md](pattern-map.md).
 
 ### Reference template
 
@@ -250,8 +255,8 @@ Libraries, skills and courses that hold many patterns. Single sites go in the Re
 - **What:** One quiet label style for real metadata (dates, locations of real work, file sizes, credits) that sets off a single large display moment.
 - **Use when:** Editorial, showcase or technical pages with real metadata.
 - **Build:** 11–13px, short, uppercase or small caps with wide tracking (labels are where wide tracking belongs, #63), in mono or the text face, at a contrast of 4.5:1 or more. Never above a heading.
-- **Guard:** Contrast checked; labels are text, not images.
-- **Slop risk:** Labels above headings (#24), decorative numbering (#25), atmosphere strips (#37), all-caps body copy (#55).
+- **Guard:** Contrast checked; labels are text, not images. At most one label style on a page, used sparingly. It never carries the primary colour (#24).
+- **Slop risk:** Labels above headings (#24), the same uppercase label repeated until it is the page's accent (#24), decorative numbering (#25), atmosphere strips (#37), all-caps body copy (#55).
 - **Allowed exceptions:** none.
 - **Source:** MotionSites `references/craft.md` § Typography (mono or micro-label archetype). Their 40–60% opacity is dropped for contrast.
 
@@ -263,6 +268,51 @@ Libraries, skills and courses that hold many patterns. Single sites go in the Re
 - **Slop risk:** Grain as a "vibe" on flat UI, or combined with dot grids or halftone (#60, #46).
 - **Allowed exceptions:** none.
 - **Source:** MotionSites `references/techniques/surfaces-and-buttons.md` §8.
+
+### 16. Audience-mode switch (candidate)
+- **What:** Two real versions of the same showcase: one for a recruiter (the proof up front, shorter) and one that meets an accessibility pass. They share tokens, type, and colour.
+- **Use when:** Showcase, when both versions are actually built. A portfolio that only restyles the CV PDF does not need a second skin. It needs a reason to be a site.
+- **Build:** One control that changes content, not identity. Same display face, same accent, same grid.
+- **Guard:** The accessible version is not the worse page. Keyboard reaches the switch. Reduced motion shows the chosen version with no transition.
+- **Slop risk:** A second identity on the second view (#83). Decorative numbering of the modes (#25).
+- **Allowed exceptions:** none.
+- **Source:** Expert-review thread, 2026-12. Not mined from a URL.
+
+### 17. Worked bento (candidate)
+- **What:** A feature area whose tiles are real and unequal: a screenshot, a short fact, a diagram. Not six equal cards with an icon tile.
+- **Use when:** Persuade or showcase features, and only when the content actually differs in kind and size.
+- **Build:** Different column spans. Real content in each tile. No tinted icon tile (#43). Not the default equal mosaic (#7, #11).
+- **Guard:** Still readable at 390px, where the bento becomes a stack. One subject per tile.
+- **Slop risk:** Equal tiles of icon + title + blurb. Empty tiles. A bento used because it is fashionable.
+- **Allowed exceptions:** none.
+- **Source:** Expert-review thread, 2026-12. R15-bentogrids is a place to look, not a page to copy.
+
+### 18. Product UI in perspective (candidate)
+- **What:** The product shown as one cropped image, set in a slight perspective, with a title and a short line. No HTML chrome, no decorative numerators.
+- **Use when:** The real UI is too dense or too unfinished to rebuild in the page.
+- **Build:** One image. A small rotation or a perspective tilt, not a pile of floating cards. No pure-black shadow (#72). Alt text that says what the screen shows.
+- **Guard:** The image is a real screen or an obvious sketch. It does not cover the headline (#57, #42).
+- **Slop risk:** Rebuilding the interface in `div`s, or a generated screenshot that could be any product (#68).
+- **Allowed exceptions:** none.
+- **Source:** Expert-review thread, 2026-12.
+
+### 19. Grouped nav with filters (candidate)
+- **What:** Sibling destinations (every type, every category) become one page with filters, so the nav stays at about 7 items or fewer.
+- **Use when:** A catalog that grew a link per type: work, music, docs, a large product map.
+- **Build:** One nav destination. Filters are real controls. The current filter is visible. A large catalog can use a tree in a sidebar instead.
+- **Guard:** Each filter has a name. Keyboard reaches it. The menu control still looks like a menu (#69).
+- **Slop risk:** Filters that are the same decorative tag on every card (#76). A tree used as decoration on a five-link site.
+- **Allowed exceptions:** none.
+- **Source:** Expert-review thread, 2026-12. Choice overload: [Laws of UX](https://lawsofux.com/choice-overload/) (R17).
+
+### 20. Brand-derived hover (candidate)
+- **What:** The hover state echoes a form the brand already has (a tilt, a crop, a colour in the logo), instead of a generic lift or a glow.
+- **Use when:** Persuade or showcase, as the page's one signature hover. Not on every card.
+- **Build:** `transform` or colour, 150–300ms, ease-out, from the brand object. Reduced motion: a colour change, or nothing.
+- **Guard:** The resting state is already understandable (#74). Body links keep their non-colour cue. Do not invent a motion and call it the brand.
+- **Slop risk:** A gimmick with no brand source. Hover on static cards. A translucent fill as the hover "style" (#73).
+- **Allowed exceptions:** none.
+- **Source:** Expert-review thread, 2026-12.
 
 ## Considered and rejected
 

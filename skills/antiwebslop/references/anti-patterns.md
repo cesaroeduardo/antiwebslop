@@ -17,8 +17,8 @@ Accessibility and content-honesty failures still require a fix; brand intent doe
 ## Color and surface
 
 ### 1. Purple/indigo/violet gradient and "AI glow" (`lint: purple-gradient`, error)
-- **Detect:** `from-purple-*`, `via-violet-*`, `to-indigo-*`, `linear-gradient(...)` with #6366f1 / #8b5cf6 / #7c3aed / #a855f7, colored `box-shadow` halos around buttons or cards.
-- **Do instead:** Start from the brand's own color. Use flat fills; if a gradient is earned, keep it to two close stops of the same hue, used once.
+- **Detect:** `from-purple-*`, `via-violet-*`, `to-indigo-*`, `linear-gradient(...)` with #6366f1 / #8b5cf6 / #7c3aed / #a855f7, colored `box-shadow` halos around buttons or cards. In review, also a gradient on the cover or hero whose stops are not this brand's colours (the lint only catches the purple set).
+- **Do instead:** Start from the brand's own color. Use flat fills. A gradient is earned only when both stops come from the brand and it is used once. Otherwise a flat brand surface, a photo, or type.
 
 ### 2. Gradient-text headlines (`lint: gradient-text`, error)
 - **Detect:** `bg-clip-text text-transparent`, `-webkit-background-clip: text`.
@@ -37,8 +37,8 @@ Accessibility and content-honesty failures still require a fix; brand intent doe
 - **Do instead:** Derive warmth from the brand if it has any. If you want an editorial feel, commit to a specific typeface and grid, not the stock palette.
 
 ### 6. Neon-on-black dark mode
-- **Detect:** #000 canvas with saturated cyan/magenta/lime glows and glowing borders.
-- **Do instead:** An off-black canvas (#0E0F11 to #16171A), 2–3 surface steps, one accent at reduced chroma, `color-scheme: dark`.
+- **Detect:** #000 canvas with saturated cyan/magenta/lime glows and glowing borders, used as a default dark theme.
+- **Do instead:** An off-black canvas (#0E0F11 to #16171A), 2–3 surface steps, one accent at reduced chroma, `color-scheme: dark`. A saturated neon-on-black system is a legitimate choice when it is the documented identity (a mascot, one palette used consistently), not a glow dropped on a generic page. Same test as every other catalog hit.
 
 ## Layout and composition
 
@@ -96,9 +96,9 @@ Accessibility and content-honesty failures still require a fix; brand intent doe
 - **Detect:** continuous body copy past ~75 characters per line with no `max-w-prose` / `max-width: …ch`.
 - **Do instead:** Cap measure at 60–75 characters (`max-width: 65ch`).
 
-### 67. Widow lines (`lint: missing-wrap`, info)
-- **Detect:** a multi-line title or description with a single word alone on the last line; or a display `h1`–`h3` / lead paragraph without wrap utilities when the file has no global `text-wrap` rule.
-- **Do instead:** Titles: `text-balance` / `text-wrap: balance`. Descriptions: `text-pretty` / `text-wrap: pretty`. Confirm at 1440 and 390 in visual QA.
+### 67. Widow lines (`lint: missing-wrap`, warn)
+- **Detect:** a multi-line title, description, tag, caption, footnote, or hint under a button group with a single word alone on the last line; or a display `h1`–`h3`, lead paragraph, caption, or footnote without wrap utilities when the file has no global `text-wrap` rule.
+- **Do instead:** Titles: `text-balance` / `text-wrap: balance`. Descriptions, captions, footnotes, and short hints: `text-pretty` / `text-wrap: pretty`. Confirm at 1920, 1440, and 390 in visual QA. A tag that breaks onto two lines is the same failure.
 
 ## Components and decoration
 
@@ -143,12 +143,12 @@ Accessibility and content-honesty failures still require a fix; brand intent doe
 ## Newer tells
 
 ### 24. Eyebrow / kicker above a heading (`lint: eyebrow-kicker`, warn)
-- **Detect:** a tiny uppercase, letter-spaced or pill-shaped label ("INTRODUCING", "Features", "New") on the line right before an H1–H3.
-- **Do instead:** Delete it, or put its useful words into the heading. If the page needs wayfinding, use breadcrumbs or the nav.
+- **Detect:** a tiny uppercase, letter-spaced or pill-shaped label ("INTRODUCING", "Features", "New") on the line right before an H1–H3. The same label style repeated across the page, especially when the primary colour is spent on those labels instead of the action.
+- **Do instead:** Delete it, or put its useful words into the heading. At most one label style, used sparingly, and never as the colour carrier of the primary (see #63 and premium pattern 14). Wayfinding belongs in breadcrumbs or the nav. One eyebrow is not the tell. A page of them is.
 
 ### 25. Decorative section numbers (`lint: section-number`, warn)
-- **Detect:** "01 — Discover", "02", "03" labels on sections that are not steps.
-- **Do instead:** Number only things the reader must do or read in order (setup steps, a process). Otherwise the heading is enough.
+- **Detect:** "01 — Discover", "02 / 05", a nav index, or a step number where the count and the order do not matter. A counter stacked on a numbered step counts twice.
+- **Do instead:** Number a step only when the reader must take it in that order and the count means something (step 3 of 5). Otherwise the heading is enough. Do not add a counter beside a number that already has a job.
 
 ### 26. Hero-metric row (`lint: hero-metric`, warn)
 - **Detect:** three or more huge numbers with tiny captions ("99%", "2.4M", "150+"), usually right under the hero.
@@ -175,8 +175,8 @@ Accessibility and content-honesty failures still require a fix; brand intent doe
 - **Do instead:** Use a light ink, or a tint of the surface's own hue for secondary text, and check contrast against the real background.
 
 ### 32. Em-dash overuse (`lint: em-dash-overuse`, warn)
-- **Detect:** em dashes on four or more lines of one file's visible copy ("Fast — reliable — secure").
-- **Do instead:** Most dashes want to be a full stop. Keep a dash only where an aside really interrupts the sentence.
+- **Detect:** em dashes on four or more lines of one file's visible copy ("Fast — reliable — secure"). The lint stays at that count. In review, also rewrite a dash in a headline or a microcopy label even under the count: it reads as generated copy, including in languages that use the dash.
+- **Do instead:** A period, a comma, or a colon. Keep a dash only where an aside really interrupts the sentence. A decorative dash with no job goes too.
 
 ### 33. "Not X. A Y." slogan contrast (`lint: not-x-a-y`, warn)
 - **Detect:** "Not just another dashboard. A command center.", "It's not a tool. It's a platform."
@@ -215,12 +215,12 @@ Accessibility and content-honesty failures still require a fix; brand intent doe
 - **Do instead:** Put release status in the nav or a changelog link. The hero sells the product, not the build channel.
 
 ### 42. Fake product UI mockups (design review)
-- **Detect:** terminals, task lists, dashboards, or chat panes built from styled `div`s that do not show the real product.
-- **Do instead:** Use a real screenshot, a cropped product UI, or leave the slot empty. Invented chrome reads as placeholder.
+- **Detect:** terminals, task lists, dashboards, or chat panes built from styled `div`s that do not show the real product. Text-heavy fake chrome, decorative numerators, and a shadow under the drawing are the loud version.
+- **Do instead:** A real screenshot, or the product as a cropped image in perspective, with a title and a short description and no decorative numerators. A sketch is fine when it is clearly a drawing. If you have no shot yet, leave `TODO(content): product screenshot`. Invented chrome reads as placeholder.
 
 ### 43. Icon tile above a heading (`lint: icon-tile`, warn)
-- **Detect:** a large icon in a rounded square stacked above a feature heading (the standard "icon box + title + blurb" card).
-- **Do instead:** Put a small icon beside the heading, use a number, or drop the icon and lead with the title. The tile should not outrank the words.
+- **Detect:** an icon in a rounded, tinted, or opaque square (any size) on a feature, or the stock set (bolt, rocket, sparkle) as the feature language. Cards in a row that each open with that tile are the usual shape.
+- **Do instead:** A worked bento of real content, or one tailored icon family with no filled tile. A small icon beside the title is fine only when it is that family and it does not outrank the words. Do not swap the tile for a smaller tinted square and call it fixed.
 
 ### 44. Italic serif display headline (`lint: italic-serif-display`, warn)
 - **Detect:** an oversized italic serif (or `font-serif italic` at display size) used as the default "editorial" hero look.
@@ -295,5 +295,73 @@ Accessibility and content-honesty failures still require a fix; brand intent doe
 - **Do instead:** Reach for the lightest structure that fits the job. Cards and dialogs earn their keep when the content is a separate, interactive object; otherwise use spacing, typography, and a link.
 
 ### 68. Generic AI hero assets (design review)
-- **Detect:** the hero's footage, render or cut-out is stock generative material that could front any brand: neon rings around classical statues, chrome surrealism, NFT-style or mascot characters, rotating mandalas, vaporwave AI landscapes, glowing translucent flowers, an isolated object floating in a glass or chrome void, a silhouette walking toward a glowing portal. The technique around it (video hero, parallax, cut-out, crossfade) can be fine; the footage is the tell. Lint can't tell this from real footage, so check the rendered hero.
-- **Do instead:** Show the real thing: the product, the people who make or use it, the place it happens. With none of those to hand, ship a type-only hero and ask for real media; don't fill the slot with atmosphere.
+- **Detect:** the hero's footage, render or cut-out is stock generative material that could front any brand: neon rings around classical statues, chrome surrealism, NFT-style or mascot characters, rotating mandalas, vaporwave AI landscapes, glowing translucent flowers, an isolated object floating in a glass or chrome void, a silhouette walking toward a glowing portal. The same tell on a portrait: plastic skin, dead lighting, a face that could belong to anyone. Flat SVG illustrations and motion that "smell" generated count when they are not carrying a real identity. The technique around a shot (video hero, parallax, cut-out, crossfade) can be fine; the footage is the tell. Lint can't tell this from real footage, so check the rendered hero.
+- **Do instead:** Show the real thing: the product, the people who make or use it, the place it happens. A person gets a real photo of that person, or no photo. An illustration is fine when it is this brand's, and a phone or board mockup should look like the object (real device, avatars that are not copies of each other). With none of that to hand, ship a type-only hero and ask for real media. Don't fill the slot with atmosphere.
+
+## Chrome, density, and shipping
+
+From a public design-review thread (December 2026). Each one still needs the shared test: a documented identity can keep the move. Do not delete a disclaimer that marks fictional data. The thread's strike through one of those lines was not clear enough to become a rule.
+
+### 69. Nav overload or a menu you cannot find (design review)
+- **Detect:** More than about 7 top-level destinations with no grouping, or a menu control with no hamburger, label, or other affordance a reader finds at a glance. Past ~7 options people stall (choice overload).
+- **Do instead:** Group into 7 or fewer. Merge siblings into one filterable page. Use a tree or sidebar for a large catalog. The control should look like a menu. A count of links is not linted: footers and docs false-positive.
+
+### 70. Mixed icon styles and glyph arrows (`lint: icon-style-mix`, info)
+- **Detect:** Two stroke or fill styles on one view, typed `→` `←` `↓` mixed with SVG icons, or a native arrow character used as back or next.
+- **Do instead:** One family, one stroke, one size grid. If the identity is ASCII, use ASCII everywhere, including the arrow (`<--`), and keep it off charts and data.
+
+### 71. Border and divider overuse (`lint: border-overuse`, warn)
+- **Detect:** A border on most surfaces, a divider between every section or row, or a border colour that shouts. Hairline token borders are not this.
+- **Do instead:** Separate with space and surface steps. Keep a divider where it groups data. Soften a kept border toward the surface (about 1.3:1). Run a divider the full width, or not at all.
+
+### 72. Pure black or heavy shadows (`lint: black-shadow`, warn)
+- **Detect:** `box-shadow` with `#000` or `rgba(0,0,0,…)` above about 0.25 opacity, or a large black blur under cards and images.
+- **Do instead:** No shadow, or a low-opacity shadow tinted from the surface. Depth comes from surface steps. A hard offset shadow only if the whole language is neobrutalist (#30).
+
+### 73. Translucent buttons as the main style (`lint: opacity-button`, info)
+- **Detect:** A translucent fill (`bg-white/10`, `bg-black/20`, `rgba` background) as the button's resting style, or a ghost-tint button competing with a solid one.
+- **Do instead:** One button language. Primary is a solid brand fill. Secondary is an outline or a text link with a real hover, not a see-through fill. `hover:opacity` on a solid button is not this.
+
+### 74. Inconsistent click affordance (`lint: hover-non-clickable`, info)
+- **Detect:** Links and buttons styled differently in different blocks, or a hover (lift, glow, colour) on something with no `href`, button, or handler.
+- **Do instead:** One rule for the site. On nav, cards, and other UI controls, weight can mean clickable and the underline appears on hover. Inline links in body text keep a non-colour cue at rest (underline or equivalent): colour alone must not identify a link (WCAG 1.4.1). Hover never lands on static text.
+
+### 75. Native media controls on an identity-rich page (`lint: native-controls`, warn)
+- **Detect:** `<video controls>` or `<audio controls>` wearing the browser skin on a page that otherwise has an identity.
+- **Do instead:** A custom control in the site's tokens (play, scrub, mute, fullscreen, captions), keyboard operable, with the nested-radius rule (#81). Unstyled `<select>` and range inputs are not linted: restyle them on a designed marketing or showcase surface, and keep the product kit's native controls on operate UI.
+
+### 76. The same tag on every card (`lint: repeated-tag`, warn)
+- **Detect:** One label repeated on every card in a group. A tag longer than about three words, or a tag that wraps to two lines, is the same family of failure (#67).
+- **Do instead:** A tag that differs and carries information, or no tag. Keep the text short enough for one line.
+
+### 77. Text budget blown (`lint: hero-word-budget`, info)
+- **Detect:** A hero with roughly 25 or more words on screen, two or more text-only sections in a row, or a block so full that nothing is left to look at. The lint only counts words in an `h1`. The rest is review. Cognitive load: the eye gets tired.
+- **Do instead:** One claim in the hero. Break a text run with a real image or illustration. Give each section one subject. A section that is empty next to the others at 1920px is the other failure: fill it or cut it.
+
+### 78. Missing share image (`lint: missing-og`, error)
+- **Detect:** A page-level HTML document (`<!doctype html>` plus `<head>`) with no `og:image` and no framework `openGraph` image.
+- **Do instead:** A 1200×630 image in the site's real display face, on-brand. Check the preview before shipping. The share card does not get a friendlier font than the site.
+
+### 79. Colour or type that is not the brand (design review)
+- **Detect:** A primary or accent that is not in the logo or brand assets, one word in a colour nothing else uses, or a share image set in a different face from the site. Off-token hex is already #35.
+- **Do instead:** Derive tokens from the logo and the brand assets. Let the brand's shapes lead (a hover that echoes a brand object). Write the reason in DESIGN.md when a colour is new.
+
+### 80. Unnatural action labels (design review)
+- **Detect:** An action label in the infinitive, or another mood that does not match how that language addresses a user ("Ligar o som" where the imperative is the natural label). A hero line whose verb does not read naturally is the same check.
+- **Do instead:** Imperative, one verb, the same pattern on every control. Read the label out loud.
+
+### 81. Nested radius that ignores the padding (`lint: nested-radius`, info)
+- **Detect:** An inner corner whose radius is greater than or equal to its parent's while the parent is padded, so the inner corner collides with the outer one.
+- **Do instead:** Inner radius = outer radius − padding. The same radius only when the inner edge sits flush.
+
+### 82. Borrowed cursor effects (design review)
+- **Detect:** A trailing cursor, cursor label, or follower copied from a common demo (the Figma-style cursor in particular) because it is fashionable. It tires, and a lot of people already use it.
+- **Do instead:** Change it until it belongs to this brand, or leave the system cursor alone. A skip control does not make a saturated effect original (#29).
+
+### 83. A section in a different identity (design review)
+- **Detect:** A tab or section set in a different type, ornament, and tone from the rest, with no stated reason. It looks pasted in.
+- **Do instead:** One system. If the shift is deliberate, write the reason in DESIGN.md and make the transition obvious. Otherwise merge it back.
+
+### 84. Cover gradient with no brand origin (design review)
+- **Detect:** A gradient on the cover or hero whose stops are not taken from the brand. The purple case is already an error (#1). This entry is the rest: a wash that showed up because a cover "needs" a gradient.
+- **Do instead:** A flat brand surface, a photo, or type. Two close stops of a brand hue, used once, is the only earned gradient (#1).

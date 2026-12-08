@@ -25,7 +25,7 @@ Until runs exist, the [slop gallery](gallery/index.html) shows what the lint cat
 
 ## What it does
 
-- **Tells the agent what not to ship.** 68 anti-patterns, each with how to spot it and what to do
+- **Tells the agent what not to ship.** 84 anti-patterns, each with how to spot it and what to do
   instead: purple gradients, gradient text, glass, emoji bullets, "Unlock the power of", invented
   testimonials and metrics, labels above headlines, decorative 01/02/03, bouncy easing, and more.
 - **Tells it what to do instead.** Type pairing and scale, a spacing scale, grid, color with one
@@ -33,8 +33,8 @@ Until runs exist, the [slop gallery](gallery/index.html) shows what the lint cat
   hard to push.
 - **Keeps each project consistent.** A per-project `DESIGN.md` with product truth and a
   machine-readable `design-tokens` block. The lint flags fonts, colors, and radii outside it.
-- **Checks the result.** `slop-lint` (57 rules, `file:line` output, CI exit codes), optionally run
-  after every agent write by a Cursor hook. Three-viewport visual QA and a pre-done checklist.
+- **Checks the result.** `slop-lint` (67 rules, `file:line` output, CI exit codes), optionally run
+  after every agent write by a Cursor hook. Visual QA at 1920×1080, 1440, 768, and 390, plus a pre-done checklist.
 - **Measures itself.** A 0–2 scorecard and a blind A/B protocol, so changes to the skill are kept
   only when they win.
 
@@ -128,10 +128,10 @@ those; expect overlapping findings if you do.
 
 | | antiwebslop |
 |---|---|
-| Size | One skill folder, ~5 KB entry file, plain Markdown + ~375 lines of JS |
+| Size | One skill folder, ~16 KB entry file, plain Markdown + ~630 lines of JS |
 | Runtime | Node script, no downloads, no network |
 | Telemetry | None |
-| Detection | 57 source rules + DESIGN.md token drift |
+| Detection | 67 source rules + DESIGN.md token drift |
 | Agents | Plugin manifests for Claude Code, Codex, and Cursor; `npx skills` for the rest |
 | Proof | Built-in blind A/B protocol and scorecard |
 | Content honesty | Named rules against invented proof and placeholder people |
@@ -182,6 +182,10 @@ Earlier names: `webdesign-knowledge`, then `webdesign-aislopkiller`. The GitHub 
 - [image-to-code-skill](https://github.com/Leonxlnx/taste-skill/tree/main/skills/image-to-code-skill): reference → extract → implement.
 - [Playwright CLI](https://playwright.dev/agent-cli/introduction): multi-viewport screenshots.
 - [MotionSites skill](https://github.com/Motionsites-AI/claude-skill) by Viktor Oddy (MIT): premium motion and composition patterns, mined into `premium-patterns.md`.
+- [portfolios.here](https://portfolios.here/): a curated set of personal sites for the repertoire method. Saved, not mined.
+- [bentogrids.com](https://bentogrids.com/): a gallery of bento layouts. Saved, not mined.
+- [Laws of UX](https://lawsofux.com/): choice overload and cognitive load, the named basis for nav and text-budget rules.
+- [opengraph.xyz](https://www.opengraph.xyz/): a preview of the share card, used to check the missing share image.
 
 ## License
 

@@ -25,6 +25,13 @@ function formatDate(date: string, locale: string) {
   }).format(new Date(y, m - 1, d));
 }
 
+function noteKey(entry: ChangelogEntry): string | null {
+  if (entry.version) return `notes.v${entry.version.replaceAll('.', '')}`;
+  if (entry.id === '2026-10-22-site-changelog') return 'notes.sitePage';
+  if (entry.id === '2026-11-17-preserve-design-system') return 'notes.preserveDesign';
+  return null;
+}
+
 export function Changelog({ entries }: { entries: ChangelogEntry[] }) {
   const t = useTranslations('changelog');
   const locale = useLocale();
@@ -32,15 +39,25 @@ export function Changelog({ entries }: { entries: ChangelogEntry[] }) {
   const [query, setQuery] = useState('');
   const [month, setMonth] = useState<string | null>(null);
 
+  const copyOf = (entry: ChangelogEntry): { title: string; items: string[]; localized: boolean } => {
+    const key = noteKey(entry);
+    if (key && t.has(`${key}.title`)) {
+      const items = t.raw(`${key}.items`);
+      if (Array.isArray(items)) return { title: t(`${key}.title`), items: items.map(String), localized: true };
+    }
+    return { title: entry.title, items: entry.items, localized: false };
+  };
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return entries.filter((e) => {
       if (month && e.date.slice(0, 7) !== month) return false;
       if (!q) return true;
-      const hay = [e.title, e.version ?? '', ...e.items].join(' ').toLowerCase();
+      const copy = copyOf(e);
+      const hay = [copy.title, e.version ?? '', ...copy.items].join(' ').toLowerCase();
       return hay.includes(q);
     });
-  }, [entries, query, month]);
+  }, [entries, query, month, t]);
 
   const toggleMonth = (m: string) => setMonth((cur) => (cur === m ? null : m));
 
@@ -88,7 +105,9 @@ export function Changelog({ entries }: { entries: ChangelogEntry[] }) {
           <p className="font-mono text-sm text-muted">{t('empty')}</p>
         ) : (
           <ol className="flex flex-col">
-            {filtered.map((e, i) => (
+            {filtered.map((e, i) => {
+              const copy = copyOf(e);
+              return (
               <li
                 key={e.id}
                 id={e.id}
@@ -100,9 +119,9 @@ export function Changelog({ entries }: { entries: ChangelogEntry[] }) {
                     <span className="rounded-control bg-accent px-1.5 py-0.5 text-accent-fg">v{e.version}</span>
                   ) : null}
                 </div>
-                <h2 className="mb-4 text-lg font-medium text-fg">{e.title}</h2>
-                <ul lang="en" className="flex max-w-[65ch] flex-col gap-2 text-body text-muted">
-                  {e.items.map((item) => (
+                <h2 className="mb-4 text-lg font-medium text-fg">{copy.title}</h2>
+                <ul lang={copy.localized ? (locale === 'pt' ? 'pt-BR' : locale) : 'en'} className="flex max-w-[65ch] flex-col gap-2 text-body text-muted">
+                  {copy.items.map((item) => (
                     <li key={item} className="flex gap-3">
                       <span aria-hidden className="mt-[0.55em] size-1 shrink-0 rounded-full bg-accent" />
                       <span className="text-fg">{item}</span>
@@ -110,7 +129,8 @@ export function Changelog({ entries }: { entries: ChangelogEntry[] }) {
                   ))}
                 </ul>
               </li>
-            ))}
+              );
+            })}
           </ol>
         )}
       </div>

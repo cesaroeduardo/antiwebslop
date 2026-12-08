@@ -171,7 +171,7 @@ const LINE_RULES = [
     re: [/clip-path:\s*polygon\s*\(/i, /\bclip-path-\[polygon\(/i] },
   { id: 'justified-body', severity: 'warn', msg: 'justified body text; start-align paragraphs on the web',
     re: [/\btext-justify\b/, /text-align:\s*justify\b/i] },
-  { id: 'icon-tile', severity: 'warn', msg: 'large icon tile stacked above a feature heading; put the icon beside the title or drop it',
+  { id: 'icon-tile', severity: 'warn', msg: 'tinted icon tile on a feature; use a worked bento or an icon with no filled background',
     test: (l) => (/\b(?:size|h|w)-(?:10|12|14|16|20)\b/.test(l) && /\brounded-(?:xl|2xl|3xl|\[)/.test(l)
         && (/\b(?:bg-|from-)/.test(l) || /\bshadow\b/.test(l)))
       || (/\b(?:icon[-_]?tile|feature[-_]?icon|icon[-_]?box)\b/i.test(l)) },
@@ -231,12 +231,32 @@ const LINE_RULES = [
       return /\b(?:text-(?:base|lg|xl)|leading-(?:relaxed|7|8)|max-w-prose|prose)\b/.test(l)
         || /<(?:p|P)\b/.test(l);
     } },
+  { id: 'black-shadow', severity: 'warn', msg: 'pure black or heavy shadow; tint it from the surface or drop it',
+    test: (l) => {
+      if (/\bshadow-none\b|box-shadow:\s*none\b/i.test(l)) return false;
+      const decl = l.match(/box-shadow:\s*[^;]+/i)?.[0] || l.match(/\bshadow-\[[^\]]+\]/)?.[0] || '';
+      if (/\bshadow-black\b/.test(l)) return true;
+      if (!decl) return false;
+      if (/#000(?:000)?\b/i.test(decl)) return true;
+      return /rgba?\(\s*0\s*,\s*0\s*,\s*0\s*,\s*(?:0?\.(?:2[6-9]|[3-9]\d*)|1(?:\.0+)?)\s*\)/i.test(decl)
+        || /rgba?\(\s*0\s+0\s+0\s*\/\s*(?:0?\.(?:2[6-9]|[3-9]\d*)|[3-9]\d|100)\s*%?/i.test(decl);
+    } },
+  { id: 'opacity-button', severity: 'info', msg: 'translucent button fill; use a solid primary and an outline or text secondary',
+    test: (l) => /<(?:button|a)\b/i.test(l) && (/\bbg-(?:white|black)\/(?:[1-9]\d?|\[)/.test(l) || /\bbg-opacity-(?:[1-9]\d|\[)/.test(l)
+      || /background(?:-color)?:\s*rgba?\([^)]*,\s*0?\.\d+/i.test(l)) },
+  { id: 'native-controls', severity: 'warn', msg: 'native video/audio controls; skin them in the site tokens on an identity-rich page',
+    re: [/<video\b[^>]*\bcontrols\b/i, /<audio\b[^>]*\bcontrols\b/i] },
+  { id: 'hover-non-clickable', severity: 'info', msg: 'hover style on a non-interactive div; keep hover on links and buttons',
+    test: (l) => /<div\b/i.test(l) && /\bhover:/.test(l)
+      && !/\b(?:href|onClick|onPointer|onMouse|role=["']button["']|cursor-pointer|<button|<a\b)/i.test(l) },
 ];
 
 const FILE_RULES = [
   ['uniform-radius-shadow', 'warn'], ['icon-soup', 'warn'], ['motion-no-reduce', 'warn'], ['centered-everything', 'info'],
   ['eyebrow-kicker', 'warn'], ['hero-metric', 'warn'], ['em-dash-overuse', 'warn'], ['kit-monoculture', 'warn'],
-  ['missing-wrap', 'info'],
+  ['missing-wrap', 'warn'],
+  ['border-overuse', 'warn'], ['repeated-tag', 'warn'], ['missing-og', 'error'], ['nested-radius', 'info'],
+  ['icon-style-mix', 'info'], ['hero-word-budget', 'info'],
   ['token-font', 'warn'], ['token-color', 'warn'], ['token-radius', 'warn'],
 ];
 
@@ -300,18 +320,71 @@ function fileRules(text, lines) {
       const isH1 = /<h1\b/i.test(l);
       const isLead = /<p\b/i.test(l) && /\btext-(?:lg|xl|2xl)\b/.test(l);
       if (isH1 && !globalH) {
-        out.push({ rule: 'missing-wrap', severity: 'info', line: i + 1, msg: 'display title without text-balance / text-wrap: balance; avoid a lone last-line word' });
+        out.push({ rule: 'missing-wrap', severity: 'warn', line: i + 1, msg: 'display title without text-balance / text-wrap: balance; avoid a lone last-line word' });
         return;
       }
       if (display && /<(?:h[1-3]|p|div|span)\b/i.test(l) && !globalH) {
-        out.push({ rule: 'missing-wrap', severity: 'info', line: i + 1, msg: 'display type without text-balance / text-wrap: balance; avoid a lone last-line word' });
+        out.push({ rule: 'missing-wrap', severity: 'warn', line: i + 1, msg: 'display type without text-balance / text-wrap: balance; avoid a lone last-line word' });
         return;
       }
       if (isLead && !globalP) {
-        out.push({ rule: 'missing-wrap', severity: 'info', line: i + 1, msg: 'lead/description without text-pretty / text-wrap: pretty; avoid a lone last-line word' });
+        out.push({ rule: 'missing-wrap', severity: 'warn', line: i + 1, msg: 'lead/description without text-pretty / text-wrap: pretty; avoid a lone last-line word' });
       }
     });
   }
+  lines.forEach((l, i) => {
+    if (WRAP_UTIL.test(l)) return;
+    const words = l.replace(/<[^>]+>/g, ' ').replace(/\{[^}]*\}/g, ' ').split(/\s+/).filter((w) => /[A-Za-zÀ-ÖØ-öø-ÿ]{2,}/.test(w));
+    if (words.length < 4) return;
+    const caption = /<figcaption\b/i.test(l) || /\b(?:class|className)=["'][^"']*\b(?:caption|footnote)\b/.test(l);
+    if (!caption) return;
+    if (/<p\b/i.test(l) && globalP) return;
+    out.push({ rule: 'missing-wrap', severity: 'warn', line: i + 1, msg: 'caption or footnote without text-pretty / text-wrap: pretty; avoid a lone last-line word' });
+  });
+  const heavyBorder = (l) => /\bborder-(?:2|4|8)\b/.test(l) || /\bborder-black\b/.test(l)
+    || /\bborder-\[(?:[2-9]|\d{2,})px\]/.test(l)
+    || /\bborder-(?:red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-(?:[4-9]00|[5-9]00)\b/.test(l);
+  const borderAt = lines.findIndex(heavyBorder);
+  const borders = borderAt < 0 ? 0 : lines.filter(heavyBorder).length;
+  if (borders >= 4) out.push({ rule: 'border-overuse', severity: 'warn', line: borderAt + 1,
+    msg: `${borders} heavy borders; separate with space or a quiet hairline` });
+  const tagRe = /<(?:span|div|li|p|a)\b[^>]*\b(?:class|className)=["'][^"']*\b(?:tag|badge|chip|pill)\b[^"']*["'][^>]*>\s*([^<{]{1,40}?)\s*</g;
+  const tagCounts = new Map();
+  for (const m of text.matchAll(tagRe)) {
+    const label = m[1].replace(/\s+/g, ' ').trim();
+    if (label.length < 2) continue;
+    tagCounts.set(label, (tagCounts.get(label) || 0) + 1);
+  }
+  const repeated = [...tagCounts.entries()].find(([, n]) => n >= 3);
+  if (repeated) out.push({ rule: 'repeated-tag', severity: 'warn', line: firstLine(/\b(?:tag|badge|chip|pill)\b/),
+    msg: `"${repeated[0]}" repeats on ${repeated[1]} items; a tag has to differ, or go` });
+  const pageDoc = /<!doctype\s+html/i.test(text) && /<head[\s>]/i.test(text);
+  if (pageDoc && !/og:image|property=["']og:image["']|openGraph\s*:/i.test(text))
+    out.push({ rule: 'missing-og', severity: 'error', line: 1, msg: 'page has no og:image; add a 1200×630 share image in the display face' });
+  const radiusRank = { none: 0, sm: 1, md: 2, lg: 3, xl: 4, '2xl': 5, '3xl': 6 };
+  lines.forEach((l, i) => {
+    const parent = l.match(/\brounded-(none|sm|md|lg|xl|2xl|3xl)\b/);
+    if (!parent || !/\bp-(?:\d|\[)|padding(?:-[a-z]+)?:\s*[1-9]/i.test(l)) return;
+    const child = lines.slice(i + 1, i + 4).join('\n').match(/\brounded-(none|sm|md|lg|xl|2xl|3xl)\b/);
+    if (!child) return;
+    if (radiusRank[child[1]] >= radiusRank[parent[1]])
+      out.push({ rule: 'nested-radius', severity: 'info', line: i + 1, msg: 'inner radius is not smaller than the padded parent; inner = outer − padding' });
+  });
+  const iconLibs = new Set();
+  for (const m of text.matchAll(/from\s*["']([^"']+)["']/g)) {
+    if (/lucide|@heroicons|react-icons|@tabler\/icons|@phosphor-icons/.test(m[1])) iconLibs.add(m[1].split('/')[0]);
+  }
+  const glyph = /[→←↓↑↔]/.test(text);
+  const hasSvg = /<svg\b/i.test(text);
+  if (iconLibs.size >= 2 || (hasSvg && glyph))
+    out.push({ rule: 'icon-style-mix', severity: 'info', line: firstLine(/<svg\b|[→←↓↑↔]|from\s*["'](?:lucide|@heroicons|react-icons)/),
+      msg: 'mixed icon styles or a glyph arrow beside SVG icons; pick one family' });
+  lines.forEach((l, i) => {
+    if (!/<h1\b/i.test(l)) return;
+    const words = l.replace(/<[^>]+>/g, ' ').replace(/\{[^}]*\}/g, ' ').split(/\s+/).filter((w) => /[A-Za-zÀ-ÖØ-öø-ÿ]{2,}/.test(w));
+    if (words.length > 25)
+      out.push({ rule: 'hero-word-budget', severity: 'info', line: i + 1, msg: `${words.length} words in the h1; one claim, then stop` });
+  });
   return out;
 }
 

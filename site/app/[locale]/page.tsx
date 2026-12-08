@@ -44,7 +44,7 @@ const commandRows = (t: T): string[] => [
 /** The newer tells: HTML cutouts (not photos). Each row shows a focused slop mock that the skill tags on scroll. */
 const tellRows: { key: 'words' | 'icons' | 'loops' | 'placeholders'; rules: string[] }[] = [
   { key: 'loops', rules: ['attention-loop', 'bounce-easing', 'period-logo'] },
-  { key: 'placeholders', rules: ['svg-placeholder', 'blur-blob'] },
+  { key: 'placeholders', rules: ['blur-blob'] },
   { key: 'words', rules: ['eyebrow-kicker', 'em-dash-overuse', 'not-x-a-y'] },
   { key: 'icons', rules: ['icon-soup', 'generic-cta', 'side-tab-border'] },
 ];

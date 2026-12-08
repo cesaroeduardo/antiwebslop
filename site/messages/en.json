@@ -92,7 +92,7 @@
     "wordsAlt": "A generic SaaS landing page with each newer tell outlined and tagged: label-above-headline, em-dash-density, pulsing-dot, big-number-row, section-numbering and side-stripe.",
     "iconsAlt": "Close-up of a six-card feature grid, each card with a purple icon tile, side stripe, generic marketing lines, and a View more link, tagged icon-soup, generic-cta, and side-tab-border. The right column is clipped.",
     "loopsAlt": "Close-up of a cyber dashboard: a CYBER. wordmark tagged period-logo, an All systems online badge with a pulsing green dot tagged attention-loop, and a bouncing INITIALIZE_ button tagged bounce-easing.",
-    "placeholdersAlt": "Close-up of a poorly composed hero: a centered slogan, cheap flat SVG blob illustrations at uneven angles tagged svg-placeholder, and soft purple blur orbs tagged blur-blob.",
+    "placeholdersAlt": "Close-up of a poorly composed hero: a centered slogan, cheap flat SVG blob illustrations at uneven angles, and soft purple blur orbs tagged blur-blob.",
     "rulesAria": "Lint rules",
     "wordsTitle": "Copy pretending to be design",
     "wordsBody": "Tiny label on top of every fucking headline. Em dash every which way. Copy that goes “Not X. A Y.” and tells the user nothing. Trash all of it and write copy that actually looks good.",
@@ -114,7 +114,7 @@
     "exBuild": "/antiwebslop build a new hero section for me, no slop.",
     "exGeneric": "/antiwebslop this looks like every generic SaaS landing out there. Make it look like real design.",
     "exRestyle": "/antiwebslop restyle this hero for me.",
-    "exPlaywright": "/antiwebslop open this page and run visual QA at the main breakpoints with Playwright, then tell me what broke.",
+    "exPlaywright": "/antiwebslop open this page and run visual QA at 1920×1080, 1440, 768, and 390 with Playwright, then tell me what broke.",
     "exGuidelines": "/antiwebslop audit my UI against Vercel’s web-interface-guidelines. Report findings as file:line.",
     "exImageToCode": "/antiwebslop use image-to-code to help me make something close to this reference image I sent you.",
     "exReference": "/antiwebslop I pasted a reference. Use it to guide the design of this page."
@@ -170,6 +170,47 @@
     "searchLabel": "Search the changelog",
     "searchPlaceholder": "Search titles and notes…",
     "monthLabel": "Filter by month",
-    "empty": "No entries match that search."
+    "empty": "No entries match that search.",
+    "notes": {
+      "v100": {
+        "title": "Version 1.0: catalog, verdicts, and lint from a design review",
+        "items": [
+          "The catalog is 84 anti-patterns. New entries 69–84 cover nav overload, mixed icon styles, border overuse, black shadows, translucent buttons, hover on non-clickable elements, native media controls, a tag repeated on every card, a hero that will not stop, a missing share image, colour or type that is not the brand, unnatural action labels, nested radius, borrowed cursors, a section in another identity, and a cover gradient with no brand origin.",
+          "Tightened #24 (label volume), #25 (counters only when the count matters), #32 (dashes in headlines and microcopy), #42 (product shots in perspective), #43 (tinted icon tiles), #67 (small text, now a warning, including captions), and #68 (generated portraits and flat SVG). #6 keeps the neon-on-black ban, with an exception only for a documented identity.",
+          "Verdicts are named: slop, bland, intent slop, and legitimate deliberate choice. A page with nothing to cut can take a short list of concrete refinements. It does not get praise.",
+          "Link affordance stays WCAG 1.4.1. Nav and UI controls use weight, with underline on hover. Inline links in body text keep a non-colour cue at rest.",
+          "Visual QA adds 1920×1080 and a bug pass: clipping, empty sections, widows in small text, broken links, overlapping labels, a menu hover that glitches, and a native video bar.",
+          "Repertoire: a curated gallery, about ten favourites, a note on what repeats, then two or three moves. Premium candidates 16–20 are an audience-mode switch, a worked bento, product UI in perspective, grouped nav with filters, and a brand-derived hover. Inbox rows R14–R18 are saved, not mined. They stay candidates until an eval run.",
+          "slop-lint is 67 rules. New: black-shadow, opacity-button, native-controls, hover-non-clickable, border-overuse, repeated-tag, missing-og, nested-radius, icon-style-mix, hero-word-budget. missing-wrap is now a warning and also covers captions and footnotes. Nav link counts, native selects, and purple-only gradient detection stay as they were. There is no svg-placeholder rule; the site no longer cites one.",
+          "The WIP notice is gone. An expert-review thread is an accepted source beside a validation run. It does not replace a scored run, and it does not authorize naming the reviewed sites. Fictional-data disclaimers stay: honesty rules win over a struck-through annotation."
+        ]
+      },
+      "v010": {
+        "title": "First public cut",
+        "items": [
+          "Skill folder with anti-pattern catalog, craft rules, and a per-project DESIGN.md brief",
+          "Zero-dependency slop-lint with file:line output and optional Cursor post-write hook",
+          "Blind A/B eval kit (rubric + protocol); no scored runs logged yet",
+          "Install paths for Cursor, Codex, Claude Code, Grok, and npx skills",
+          "Marketing site in English, Brazilian Portuguese, French, and Spanish"
+        ]
+      },
+      "preserveDesign": {
+        "title": "Context before replacing design-system decisions",
+        "items": [
+          "Catalog matches and lint severity alone no longer authorize replacing inherited tokens or shared patterns on any surface",
+          "Require contextual evidence, a concrete failure, and authorized scope; prefer local fixes using existing tokens",
+          "Preserve uncertain brand decisions and document confirmed exceptions without excusing accessibility or content-honesty failures",
+          "Added paired review scenarios for intentional brand choices, starter defaults, and local accessibility fixes; no blind A/B results claimed"
+        ]
+      },
+      "sitePage": {
+        "title": "Changelog page on the site",
+        "items": [
+          "New /changelog page with search and a month filter",
+          "Linked from the header and the footer on every locale"
+        ]
+      }
+    }
   }
 }

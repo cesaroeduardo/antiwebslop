@@ -28,7 +28,7 @@ against it. Candidate numbers refer to "Candidates" in premium-patterns.md; all 
 | 8 | Centered everything | partial | 11 Anchored hero composition (hero only); no section-level alignment pattern |
 | 9 | Same rhythm for every section | partial | 4 Scroll-paced statement reveal, 5 Pinned scroll story, 6 Sticky stacked cards give sections different jobs; no pattern for density and width per section |
 | 10 | Cards inside cards; card stacks for everything | gap | None. Needs grouping by space, alignment and dividers. |
-| 11 | Default bento grid | partial | 9 List-driven stage (real items of different kinds, one at a time); no bento-with-real-content pattern |
+| 11 | Default bento grid | covered | 17 Worked bento (unequal tiles with real content); 9 List-driven stage (real items, one at a time) |
 | 12 | Hero overlays and stickers | covered | 11 Anchored hero composition (deliberate copy placement, one real secondary link, nothing above the headline) **Fix: repair** ([repair-not-remove](repair-not-remove.md)) |
 | 13 | Inter/Roboto/Arial as the only display face | gap | None. Needs display + text face pairings. |
 | 14 | No type scale | gap | None. Needs visible type scales. |
@@ -65,8 +65,8 @@ against it. Candidate numbers refer to "Candidates" in premium-patterns.md; all 
 | 39 | Scroll cues | gap | None. Needs heroes whose next section shows at the fold. |
 | 40 | Marketing version footers | gap | None. Needs footers. |
 | 41 | Hero version labels | gap | None. **Fix: repair** ([repair-not-remove](repair-not-remove.md)) |
-| 42 | Fake product UI mockups | gap | None. 12 frames a physical product cut-out, not UI. Needs real screenshot presentation. **Fix: repair** ([repair-not-remove](repair-not-remove.md)) |
-| 43 | Icon tile above a heading | gap | None. Needs feature lists led by type. |
+| 42 | Fake product UI mockups | covered | 18 Product UI in perspective (a cropped image, title, short line). **Fix: repair** ([repair-not-remove](repair-not-remove.md)) |
+| 43 | Icon tile above a heading | partial | 17 Worked bento (real content instead of the tile). No pattern yet for a tailored icon family with no fill |
 | 44 | Italic serif display headline | gap | None. |
 | 45 | Decorative blinking cursor | partial | 3 Masked line rise (the headline entrance that replaces the typewriter caret) |
 | 46 | Decorative grid-line background | gap | None. |
@@ -86,9 +86,25 @@ against it. Candidate numbers refer to "Candidates" in premium-patterns.md; all 
 | 60 | Decorative dotted or faded grid | gap | None. |
 | 61 | Component-library monoculture | gap | None. |
 | 68 | Generic AI hero assets | partial | 11 Anchored hero composition (works as a type-led hero); 8, 12 and 13 are only right with real footage, which no entry supplies |
+| 69 | Nav overload or a menu you cannot find | covered | 19 Grouped nav with filters |
+| 70 | Mixed icon styles and glyph arrows | gap | None. |
+| 71 | Border and divider overuse | gap | None. |
+| 72 | Pure black or heavy shadows | gap | None. |
+| 73 | Translucent buttons as the main style | gap | None. |
+| 74 | Inconsistent click affordance | gap | None. 20 only covers a brand-derived hover, not the resting cue. |
+| 75 | Native media controls on an identity-rich page | gap | None. |
+| 76 | The same tag on every card | gap | None. |
+| 77 | Text budget blown | gap | None. #35-style: the lint is a count; the fix is editing. |
+| 78 | Missing share image | gap | Process (a 1200×630 in the display face). R18 is a checker, not a pattern. |
+| 79 | Colour or type that is not the brand | partial | 20 Brand-derived hover (one slice: the hover echoes the brand). No pattern yet for deriving the palette |
+| 80 | Unnatural action labels | gap | None. |
+| 81 | Nested radius that ignores the padding | gap | None. |
+| 82 | Borrowed cursor effects | gap | None. |
+| 83 | A section in a different identity | gap | None. 16 Audience-mode switch keeps one identity across two views; it does not repair a pasted-in section |
+| 84 | Cover gradient with no brand origin | gap | None. Needs flat brand surfaces. #1's lint still only catches purple. |
 
-**Tally (68):** 9 covered, 16 partial, 43 gap. 25 have at least one pattern. #35 is a process
-rule and stays a gap by design.
+**Tally (84):** 12 covered, 17 partial, 55 gap. 29 have at least one pattern. #35 and #78 are
+process rules and stay gaps by design.
 
 ## Biggest gaps: what to hunt for
 
@@ -107,9 +123,8 @@ Motion and hero composition are well covered (MotionSites). Almost everything el
 4. **Copy and proof:** real testimonial and customer sections with named people (#22), one
    number with context (#26), specific CTAs and plain headlines (#20, #21, #33, #32), sites built
    on real content instead of filler (#23).
-5. **Product presentation:** real screenshots framed or cropped well in place of div mockups
-   (#42), and heroes with real footage of the product or people (#68), a bento that shows real,
-   different content (#11).
+5. **Product presentation:** heroes with real footage of the product or people (#68). #42 and
+   #11 now have candidates (18, 17); they still need a vetted run.
 6. **Small brand chrome:** wordmarks and nav lockups (#36), footers without build stamps (#40),
    release status outside the hero (#41), heroes whose next section shows at the fold (#39).
 7. **Plain backgrounds:** sections that hold up on a plain surface or a brand texture, with no
@@ -129,6 +144,6 @@ only once a candidate exists.
 | #21, #22 | R9-mindcloud-home | Prompt box as the primary action; a checkable, linked ranking as proof |
 | #23, #68 | R4-arantxa-barcia-home | A real portrait of the actual person as the hero image |
 | #39 | R4-arantxa-barcia-home | Hero subject cropped by the fold so the next section is implied |
-| #42 | R3-rulebase-home | A real product screen with believable content as the hero stage |
+| #42 | R3-rulebase-home | A real product screen with believable content as the hero stage (candidate 18 is the perspective crop) |
 | #42, #68 | R5-metricra-agent-crew, R7-frostbreak-home | A concept illustration or asset that makes the product idea literal |
 | #8 | R6-wegonorth-home | Headline split around a central visual |

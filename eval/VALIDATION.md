@@ -17,4 +17,4 @@ Append one block per run pair. Newest at the bottom. Keep it factual.
 
 ## Runs
 
-_None yet._
+_None yet. The 1.0.0 catalog (2026-12-08) came from an expert-review thread, not from a scored brief. No total out of 42 is claimed._

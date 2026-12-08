@@ -15,7 +15,7 @@ Credit: [getdesign.md](https://getdesign.md/).
 ## Rules
 
 - Hex values or CSS variables, never adjectives alone ("warm gray" → `--color-muted: #8A857D`).
-- One accent per surface, with its job written down.
+- One accent per surface, with its job written down. Tokens come from the logo and brand assets. The share image uses the site's display face.
 - Every rule has a *why* in one line.
 - Keep the `design-tokens` block current: `fonts:`, `colors:` (hex), `radii:`, comma-separated. `slop-lint` uses it to flag off-system values (`token-font`, `token-color`, `token-radius`); the lint skips the check when the block is missing.
 - When code tokens and DESIGN.md disagree, code is the truth for what ships today: fix DESIGN.md or open a TODO; do not silently restyle.
